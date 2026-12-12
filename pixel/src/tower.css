@@ -1,0 +1,335 @@
+/* China Zun: only the room interior scrolls. The doors and call panel stay in view. */
+#work {
+  --cab-width:clamp(146px,11.9vw,186px);
+  --room-width:min(46vw,704px);
+  --edge:max(3.8vw,(100vw - 1870px)*.24);
+  --bottom:clamp(28px,6.1dvh,84px);
+  --ceiling:max(calc(var(--headroom) + 7px),12dvh);
+  --peony:#b92e5c;
+  --slate:#3f5175;
+  --block:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
+}
+#scenery #zun { object-fit:contain }
+#facadeLight {
+  display:none;position:absolute;left:0;top:0;height:6px;
+  background:repeating-linear-gradient(to right,#fff5a7 0 4px,#ffbb49 4px 6px,transparent 6px 9px);
+  box-shadow:0 0 11px 3px #ffb841ba,inset 0 1px #fff2a9;
+}
+[data-view="work"] #facadeLight { display:block }
+#facadeLight i {position:absolute;left:100%;top:2px;width:3.4vw;height:3px;background:#fff7a6;box-shadow:0 2px #a45747}
+#facadeLight i:after {
+  content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;
+  background:#fff9be;box-shadow:0 0 0 3px #ffc442,0 0 0 5px var(--ink);animation:signal 2s steps(3) infinite
+}
+@keyframes signal {50%{background:#ffad3c}}
+#elevator {
+  position:absolute;z-index:2;left:calc(41.6% - var(--cab-width)/2);
+  top:calc((100% + var(--ceiling) - var(--bottom))/2);transform:translateY(-50%);
+  width:var(--cab-width);padding:9px 8px 10px;background:#182a51;
+  border:3px solid #101d40;border-radius:7px;
+  box-shadow:inset 0 0 0 2px #6782b4,inset 0 -6px #32466a,0 5px #0f1c3e,0 10px #11224747;
+}
+.lift-sign,.building,.floor-display,#showStops,#liftKeys button,.room-title,.room-travel,.room-travel button,.journey-lights {
+  display:flex;justify-content:center;align-items:center
+}
+.lift-sign {flex-direction:column;gap:7px}
+.building {gap:6px;font-weight:800;letter-spacing:.14em;color:#fffbe7;font-size:15px}
+.building i {width:16px}
+.floor-display {
+  width:100%;padding:5px 0 4px;background:#0b1734;color:var(--gold);
+  border:2px solid #374b71;box-shadow:inset 0 3px #071029;
+  font:bold clamp(24px,2.05vw,32px)/1.14 Menlo,Consolas,monospace;letter-spacing:.035em;
+}
+.floor-display b {position:absolute;clip-path:inset(100%)}
+#floorDigits {width:2.1em;height:.955em;margin-block:.09em}
+.floor-display i,.room-travel button i {
+  width:13px;height:12px;margin-right:9px;background:currentColor;
+  clip-path:polygon(38% 0,62% 0,62% 22%,82% 22%,82% 45%,100% 45%,100% 74%,63% 74%,63% 100%,37% 100%,37% 74%,0 74%,0 45%,18% 45%,18% 22%,38% 22%)
+}
+.floor-display i {box-shadow:0 0 5px #ffd947}
+#elevator:not([data-direction]) .floor-display i {clip-path:none;width:9px;height:9px;margin:0 12px 0 0}
+#elevator[data-direction] .floor-display i {animation:liftRun .21s steps(2) infinite}
+#elevator[data-direction=down] .floor-display i,#descend i {rotate:180deg}
+@keyframes liftRun {50%{opacity:.46}}
+#showStops {display:none}
+#liftKeys {display:grid;gap:6px;margin-top:9px}
+#liftKeys button {
+  gap:clamp(8px,.82vw,14px);height:clamp(43px,5.65dvh,58px);
+  clip-path:var(--block);background:#294576;color:#f4f6ff;
+  box-shadow:inset 0 3px #4b6897,inset 0 -4px #101e43,inset 3px 0 #405c90,inset -3px 0 #152b57;
+  font-size:clamp(14px,1.03vw,16px);letter-spacing:0;white-space:nowrap
+}
+#liftKeys b {font:bold 1.15em Menlo,Consolas,monospace}
+#liftKeys button:hover {background:#395992}
+#liftKeys button[aria-pressed=true] {
+  color:#202442;background:var(--gold);
+  box-shadow:inset 0 4px #ffef97,inset 0 -5px #df922c,inset 3px 0 #ffe979,inset -3px 0 #efaa36;
+}
+#liftKeys button:focus-visible {outline-offset:-6px;outline:2px dashed currentColor}
+#liftKeys button:active {transform:translateY(2px)}
+#work .exhibit {
+  position:absolute;right:var(--edge);top:var(--ceiling);bottom:var(--bottom);margin-block:auto;
+  width:var(--room-width);height:min(810px,calc(100% - var(--ceiling) - var(--bottom)));
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+  --inner:clamp(18px,1.9vw,32px)
+}
+.room-title {
+  justify-content:flex-start;gap:11px;background:#a7d8f8;padding:11px var(--inner);border-bottom:3px solid var(--ink);
+  box-shadow:inset 0 4px #e0f4ff,inset 0 -3px #7bb4e7
+}
+.room-title :is(h1,h2) {font-size:clamp(17px,1.35vw,21px);line-height:1.5;font-weight:850;letter-spacing:.035em}
+.room-title i {width:23px}
+.windows {width:7px;height:7px;background:var(--ink);box-shadow:-12px 0 var(--ink),-24px 0 var(--ink);margin-left:auto}
+#projects {
+  min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#a6b5c9 transparent;outline:none;container-type:inline-size;
+  display:flex;flex-direction:column;padding:clamp(18px,2.6vh,30px) var(--inner)
+}
+#projects:focus-visible {box-shadow:inset 0 0 0 2px #3970a845}
+.room {flex:none;width:100%;max-width:39em;margin:auto;line-height:1.8;font-size:clamp(16px,1.16vw,18px);overflow-wrap:anywhere}
+.room p,.room li {color:#324362;text-align:left;text-wrap:pretty}
+.room p+p {margin-top:.96em}
+.room figure,.room blockquote {margin:0}
+.room figcaption {font-size:.82em;color:var(--slate);text-align:center}
+.room-travel {
+  min-height:62px;padding:5px var(--inner) 8px;border-top:2px dashed #c3c7c7;justify-content:space-between;
+  background:#f8f3df;box-shadow:inset 0 -5px #deddd0
+}
+.room-travel button {min-height:42px;font-size:16px;gap:8px}
+.room-travel button:not(:disabled):hover {color:#0e5597;transform:translateY(-1px)}
+.room-travel button:disabled {color:#757b85;font-weight:500}
+.room-travel button i {margin:0;width:12px}
+.room-travel small {font:700 .87em Menlo,monospace;color:#566989}
+.journey-lights {position:absolute;left:50%;transform:translateX(-50%);gap:6px}
+.journey-lights i {width:8px;height:8px;background:#c4c7c5}
+.journey-lights i.lit {background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+/* 88F. Keep the complete wordmark inside its own black ground. */
+.premiere {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(154px,30.5%);align-items:center;
+  column-gap:clamp(16px,4cqw,28px);row-gap:clamp(12px,2.6cqw,20px);
+  grid-template-areas:"brand phone" "film phone" "ticket phone" "lead lead"
+}
+.identity-hype {grid-area:brand}
+.identity-hype h3 {
+  width:min(59%,224px);aspect-ratio:3/1;overflow:hidden;background:black;clip-path:var(--block);
+  position:relative;margin-bottom:9px
+}
+.identity-hype img {display:block;width:124%;height:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.identity-hype strong {font-size:clamp(17px,3.4cqw,23px);line-height:1.42;display:block;font-weight:850;letter-spacing:.012em}
+.premiere>p {grid-area:lead}
+.cinema {
+  width:100%;grid-area:film;position:relative;aspect-ratio:16/9;background:#0b0f23;
+  box-shadow:0 0 0 3px var(--ink),0 4px 0 2px #9aa6ba;overflow:hidden;border-radius:3px
+}
+#playTrailer,#trailer,#playTrailer img {display:block;width:100%;height:100%;object-fit:contain}
+#playTrailer {position:absolute;inset:0}
+#playTrailer:focus-visible {outline-offset:-5px}
+.screen-play,.runtime {
+  position:absolute;bottom:9px;display:flex;align-items:center;gap:6px;background:#101a37eb;
+  color:white;font-size:clamp(12px,2.3cqw,15px);line-height:1.4;padding:5px 8px
+}
+.screen-play {left:9px;border:1px solid #fff9}
+.screen-play i {width:12px;filter:brightness(0) invert(1)}
+.runtime {right:9px;font:700 12px/1.4 Menlo,monospace}
+#playTrailer:hover .screen-play {background:#ae2552}
+.ticket {grid-area:ticket;display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap}
+.ticket small {font-size:clamp(12px,2.25cqw,14px);color:#525d72;font-weight:650;white-space:nowrap}
+#tryHype {padding-inline:1.05em;min-height:46px;font-size:clamp(15px,2.7cqw,18px)}
+.handset {
+  position:relative;display:block;background:#0d1220;width:100%;border:4px solid #131c31;
+  border-radius:12%/5.8%;box-shadow:0 0 0 1px #65718c,0 4px 0 1px #15234538;
+  cursor:zoom-in
+}
+.handset img {display:block;width:100%;height:auto;border-radius:10%/4.6%}
+.handset:after {
+  content:"+";position:absolute;bottom:3%;right:5%;background:var(--paper);color:var(--ink);border:2px solid;
+  font:bold 20px/24px monospace;width:24px;opacity:0
+}
+.handset:hover:after,.handset:focus-visible:after {opacity:1}
+#livePreview {grid-area:phone;justify-self:center}
+#liveViewer {padding:0;max-width:96vw;width:min(92vw,425px,max(272px,calc((94dvh - 65px) * .46 + 8px)))}
+#liveViewer .bar {gap:4px;padding-inline:10px;color:var(--ink)}
+#liveViewer h2 {font-size:clamp(14px,3.9vw,17px)}
+#liveViewer::backdrop {background:#050e25db}
+/* 70F. The stage lights come up as the visitor arrives. */
+.room blockquote {position:relative;margin:0 0 1em;padding-left:1.48em}
+.room blockquote:before {content:"“";position:absolute;top:-.13em;left:-.05em;font:900 3.3em/1 Georgia,serif;color:var(--peony)}
+.room blockquote p {font-size:clamp(20px,4.1cqw,28px);font-weight:850;line-height:1.58;letter-spacing:.012em;color:var(--ink);text-wrap:balance}
+.room .spotlight {margin:0 0 .95em}
+.pixel-scene {border:3px solid var(--ink);overflow:hidden;background:#18264f;clip-path:var(--block)}
+.pixel-scene>svg {width:100%;height:auto;display:block}
+.pixel-scene>svg svg {width:var(--size);height:var(--size)}
+.spotlight figcaption {margin-top:7px;font-weight:650}
+.spotlight .beam {animation:lightUp .8s ease-out both}
+.spotlight .performer {animation:onStage .65s steps(7) both}
+.spotlight .stick {animation:waveStick .9s steps(2) infinite alternate}
+.spotlight .alt {animation-delay:-.75s}
+@keyframes lightUp {0%{opacity:.18} 80%{opacity:1}}
+@keyframes onStage {from{opacity:0;transform:translate(-18px,6px)}to{opacity:1;transform:none}}
+@keyframes waveStick {to{transform:translateY(3px)}}
+#chapter-1>p:last-child {font-weight:750;color:var(--peony)}
+/* 52F. One exhibit at a time. */
+#chapter-2 {margin-block:0 auto}
+#featureKeys {
+  display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;
+  margin-bottom:clamp(15px,3.6cqw,29px);padding-bottom:12px;border-bottom:2px dashed #c3c7c7
+}
+#featureKeys button {
+  position:relative;font-size:clamp(14px,2.65cqw,17px);padding:6px 0;color:#51617e;
+  line-height:1.5;white-space:nowrap
+}
+#featureKeys button[aria-pressed=true],#featureKeys button:hover {color:var(--peony)}
+#featureKeys button[aria-pressed=true]:after {content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor}
+.feature {display:grid;grid-template-columns:min(42%,max(190px,23.5dvh)) 1fr;gap:clamp(18px,5cqw,35px);align-items:center}
+.feature h4 {font-size:clamp(21px,4.25cqw,30px);line-height:1.3;margin-bottom:.65em}
+.feature-copy {min-width:0}
+.feature-copy>p {line-height:1.9}
+.photo-switch {display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:1em}
+.photo-switch button,#exploreWorld {font-size:.87em;color:#39577b;min-height:41px}
+.photo-switch button[aria-pressed=true] {color:var(--peony)}
+.photo-switch button:before {content:"";display:inline-block;width:8px;height:8px;margin:0 7px 1px 0;background:#b0b8c7}
+.photo-switch button[aria-pressed=true]:before {background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.photo-switch button:hover,#exploreWorld:hover {text-decoration:underline;text-underline-offset:4px}
+#exploreWorld {color:#ac2753;margin-top:.7em}
+.feature figcaption {margin-top:8px}
+.feature .handset,.feature .pixel-scene,.feature-copy {animation:exhibitIn .22s ease-out both}
+@keyframes exhibitIn {from{opacity:.4;transform:translateY(5px)}}
+/* 34F. The labels and illustrated characters are controls, not data points. */
+.room .constellation {margin-bottom:1em}
+.constellation figcaption,#fanStory>div {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;text-align:left}
+.constellation figcaption {margin-bottom:9px}
+.constellation strong {font-size:1.22em;color:var(--ink)}
+.constellation small {font-size:13px;color:#53617a}
+#fanMap {
+  position:relative;height:clamp(220px,32dvh,326px);background:#18284d;
+  border:3px solid var(--ink);clip-path:var(--block);isolation:isolate
+}
+#fanMap>svg {position:absolute;inset:0;pointer-events:none}
+#fanMap>svg path {fill:none;stroke:#697da6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#fanMap>svg .connected path {stroke:#f89fbb;stroke-width:2}
+#fanMap>svg path.message {
+  stroke:#91daff;stroke-width:1.35;stroke-dasharray:1.8 98.2;vector-effect:none;animation:flowFans 3.7s linear infinite;
+}
+#fanMap>svg .connected path.message {stroke:#ffe174;animation-duration:2.4s}
+@keyframes flowFans {to{stroke-dashoffset:-100}}
+.person {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff8e8;text-align:center;
+  font-weight:750;font-size:14px;line-height:1.42;min-width:48px;background:#18284d;white-space:nowrap
+}
+.person i {display:block;width:clamp(35px,7.85cqw,47px);margin:0 auto 2px;transition:transform .15s steps(3)}
+.person:hover i {transform:translateY(-3px)}
+.person.idol {color:#ffcedd}
+.person.idol i {width:clamp(45px,9cqw,54px)}
+.fan[aria-pressed=true] {color:var(--gold)}
+.fan[aria-pressed=true]:before {content:"";background:var(--gold);width:8px;height:8px;position:absolute;left:-10px;top:33%;box-shadow:-4px 0 var(--gold)}
+#fanMap>svg g {transition:opacity .32s}
+#fanMap.away>svg g[data-ends^="-1 "] {opacity:0}
+#fanMap.away .idol i {opacity:.32;filter:grayscale(1)}
+#fanMap.away .idol {color:#c6d2ec}
+.fan-presence {
+  display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;
+  background:#223761;color:#e0eaff;font-size:14px;padding:1px 13px
+}
+.fan-presence button {color:var(--gold);min-height:38px}
+.fan-presence button:hover {text-decoration:underline;text-underline-offset:4px}
+#fanStory {padding:10px 0 12px;border-bottom:2px dashed #c3c7c7}
+#fanStory strong {font-size:1em;color:#a82350}
+#fanStory p {font-size:.94em}
+#chapter-3 ul {margin:.42em 0 0;padding-left:1.35em;list-style-type:square}
+#chapter-3 li {margin:.22em 0}
+#chapter-3 li::marker {color:var(--peony)}
+/* 16F. The workbench is an illustration. All three screens are original captures. */
+.workbench h3 {font-size:clamp(22px,4.3cqw,29px);line-height:1.5;margin:.66em 0 .3em}
+.product-strip {display:flex;gap:6%;justify-content:center;align-items:start;margin:1em 0}
+.product-strip figure {width:min(24%,126px)}
+.product-strip figcaption {margin-top:7px}
+.product-strip .handset {border-width:3px}
+#chapter-4 blockquote {margin:.6em 0 .35em}
+#chapter-4 blockquote p {font-size:1.06em;line-height:1.78;font-weight:650}
+.sign-off,.exit-route {display:flex;align-items:center}
+.sign-off {gap:9px;justify-content:flex-end;font-weight:750}
+.sign-off i {width:32px}
+.exit-route {justify-content:space-between;margin-top:1.25em;gap:12px;flex-wrap:wrap}
+.exit-route button {font-size:.92em}
+/* Keep the phone legible. Stack media according to the actual paper width. */
+@container (max-width:485px) {
+  .room {font-size:15px}
+  .premiere {grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "film" "ticket" "phone" "lead";row-gap:18px}
+  .identity-hype {text-align:center}
+  .identity-hype h3 {margin-inline:auto;width:min(66%,200px)}
+  .identity-hype strong {font-size:18px}
+  #livePreview {width:min(70%,228px)}
+  .ticket {justify-content:center}
+  #featureKeys {justify-content:center;column-gap:17px;padding-bottom:8px}
+  .feature {grid-template-columns:minmax(0,1fr);gap:16px}
+  .feature-copy {grid-row:1}
+  .feature h4 {margin-bottom:.35em}
+  .photo-switch {margin-top:4px}
+  .shots,.feature figure {width:min(72%,232px);justify-self:center}
+  .product-strip {gap:4%}
+  .product-strip figure {width:29%}
+  .room blockquote {padding-left:1.15em}
+  .room blockquote:before {font-size:2.5em}
+}
+@media (max-width:1150px) and (min-aspect-ratio:1001/1000) {
+  #work {--cab-width:137px;--room-width:47vw;--edge:2.8vw}
+  #elevator {left:calc(49.2% - var(--cab-width));padding-inline:6px}
+  #liftKeys button {font-size:13px;gap:7px}
+  #facadeLight i {width:1.75vw}
+}
+@media (max-height:750px) {
+  #work {--bottom:4.8dvh;--ceiling:calc(var(--headroom) + 4px)}
+  .room-title {padding-block:8px}
+  .room-travel {min-height:54px;padding-block:2px 6px}
+  #projects {padding-block:15px}
+  .room {line-height:1.72}
+  #featureKeys {margin-bottom:12px;padding-bottom:8px}
+}
+@media (max-aspect-ratio:1/1), (max-width:850px), (max-height:490px) {
+  #showStops {display:flex;width:100%;min-height:39px;background:#294576;box-shadow:inset 0 2px #5871a3,inset 0 -3px #102145;font-size:14px}
+  #showStops:after {content:"";margin-left:8px;border:5px solid transparent;border-top-color:var(--gold);transform:translateY(3px)}
+  #showStops[aria-expanded=true]:after {transform:translateY(-3px) rotate(180deg)}
+  #elevator:not(.open) #liftKeys {display:none}
+  #elevator.open #liftKeys {position:absolute;z-index:3;top:100%;right:-3px;width:154px;background:#15284a;border:3px solid #101d40;padding:7px;box-shadow:0 5px #0d1837;margin:0;max-height:55dvh;overflow:auto}
+  .building {font-size:14px}
+  #liftKeys button {height:43px;font-size:14px}
+}
+@media (max-aspect-ratio:1/1), (max-width:650px) and (min-height:521px) {
+  #work {--room-width:min(92vw,672px);--edge:calc((100vw - var(--room-width))/2);--ceiling:max(calc(var(--headroom) + 73px),26dvh);--bottom:max(24px,3.9dvh,env(safe-area-inset-bottom))}
+  #work .exhibit {--inner:clamp(14px,4.3vw,24px);height:auto;max-height:none}
+  #elevator {top:auto;bottom:calc(100% - var(--ceiling) + 12px);left:auto;right:var(--edge);transform:none;width:auto;max-width:55vw;padding:6px}
+  .lift-sign {display:grid;grid-template-columns:auto auto;gap:4px 8px}
+  .building {grid-column:1/-1;line-height:1.2}
+  .building i {width:13px}
+  .floor-display {font-size:19px;padding-inline:5px}
+  #showStops {width:auto;padding-inline:7px;min-height:38px;font-size:13px}
+  #facadeLight i {width:4vw}
+  #world[data-view=work] .health {display:flex}
+  #world[data-view=work] .health i {width:17px}
+  .room-title {gap:8px;padding-block:8px}
+  .room-title i {width:20px}
+  .room-travel {min-height:54px}
+  .room-travel button {font-size:15px;gap:5px}
+  .journey-lights {gap:5px}
+  .journey-lights i {width:6px;height:6px}
+}
+@media (max-width:390px),(max-width:850px) and (min-aspect-ratio:1001/1000) {
+  .room-travel small {display:none}
+  .ticket {gap:4px 10px}
+  #tryHype {min-height:43px;padding-inline:12px}
+}
+@media (max-width:850px) and (min-aspect-ratio:1001/1000) and (min-width:651px), (max-height:490px) and (min-aspect-ratio:1001/1000) {
+  #work {--room-width:52vw;--edge:2.6vw;--ceiling:var(--headroom);--bottom:22px}
+  #elevator {left:calc(44% - 96px);width:95px;padding:6px 5px}
+  #elevator.open {top:var(--headroom);transform:none}
+  #elevator.open .building,#elevator.open .floor-display {display:none}
+  #elevator.open #liftKeys {max-height:calc(100dvh - var(--headroom) - 78px)}
+  #work .exhibit {--inner:14px}
+  .room-title {padding-block:6px}
+  .room-travel {min-height:46px;padding-block:0 5px}
+  .room-travel button {font-size:14px}
+}
+@media(max-height:610px) and (max-aspect-ratio:1/1) {
+  #work {--ceiling:max(calc(var(--headroom) + 68px),25dvh)}
+  .lift-sign .building {display:none}
+}

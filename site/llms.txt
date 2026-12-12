@@ -1,0 +1,14 @@
+# 巩凯旋与 HypeYo
+
+> 巩凯旋（Kaixuan Gong）是 AI 产品经理与独立开发者，关注人工智能、产品设计与独立开发。HypeYo 是一款 AI 偶像人生模拟器，用户成为自己世界中的偶像，与具有独立人格、长期记忆和自主行为的 AI 粉丝互动。
+
+## 正式页面
+
+- [个人主页](https://kaixuan-gong.github.io/): 巩凯旋的个人网站与公开作品入口。
+- [关于巩凯旋](https://kaixuan-gong.github.io/about/): 公开的简要个人介绍与经历。
+- [HypeYo 产品介绍](https://kaixuan-gong.github.io/hypeyo/): 产品定位、理念、核心功能、产品探索和项目介绍。
+- [联系巩凯旋](https://kaixuan-gong.github.io/contact/): 公开联系入口。
+
+## HypeYo
+
+HypeYo 基于大语言模型与 Multi-Agent 架构，探索由多个 AI Agent 组成的虚拟社会。主要内容包括 AI 虚拟直播、话题挑战、粉丝社群、长期记忆和自主世界演化。中国尊页面的五个楼层是交互式产品介绍；关系网络为产品概念演示，不代表生产环境实时数据或真实技术架构。

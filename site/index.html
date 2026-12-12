@@ -1,12 +1,32 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="google-site-verification" content="pxf9gaeoKP55I2fA1BrcVJKVD6cvzd1iY-rDyiOzz8U" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#145bea">
-<title>KAIXUAN · 跟巩凯旋逛北京</title>
-<meta name="description" content="嗨，我是巩凯旋，一名在北京做 AI 产品的独立开发者。从北京的天台出发，逛央视总部、中国尊和故宫角楼，看看我做过的 AI 产品。">
+<title>巩凯旋｜AI 产品经理 · 独立开发者</title>
+<meta name="description" content="巩凯旋的个人网站，关注人工智能、产品设计与独立开发。探索个人作品 HypeYo，一个属于你的 AI 粉丝世界。">
+<meta name="author" content="巩凯旋">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://kaixuan-gong.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="google-site-verification" content="pxf9gaeoKP55I2fA1BrcVJKVD6cvzd1iY-rDyiOzz8U">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="巩凯旋 · HypeYo">
+<meta property="og:title" content="巩凯旋｜AI 产品经理 · 独立开发者">
+<meta property="og:description" content="巩凯旋的个人网站，关注人工智能、产品设计与独立开发。探索个人作品 HypeYo，一个属于你的 AI 粉丝世界。">
+<meta property="og:url" content="https://kaixuan-gong.github.io/">
+<meta property="og:image" content="https://kaixuan-gong.github.io/assets/og-kaixuan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="巩凯旋个人网站的像素风城市场景">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="巩凯旋｜AI 产品经理 · 独立开发者">
+<meta name="twitter:description" content="巩凯旋的个人网站，关注人工智能、产品设计与独立开发。探索个人作品 HypeYo，一个属于你的 AI 粉丝世界。">
+<meta name="twitter:image" content="https://kaixuan-gong.github.io/assets/og-kaixuan.jpg">
+<link rel="preload" as="image" href="/assets/day.png" fetchpriority="high">
+<script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kaixuan-gong.github.io/#website","url":"https://kaixuan-gong.github.io/","name":"巩凯旋 · HypeYo","inLanguage":"zh-CN","description":"巩凯旋的个人网站，关注人工智能、产品设计与独立开发。","publisher":{"@id":"https://kaixuan-gong.github.io/about/#person"}},{"@type":"Person","@id":"https://kaixuan-gong.github.io/about/#person","name":"巩凯旋","alternateName":"Kaixuan Gong","jobTitle":"AI 产品经理 · 独立开发者","url":"https://kaixuan-gong.github.io/about/","description":"关注人工智能、产品设计与独立开发。"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath fill='%23203050' d='M1 0h4v1h1V0h4v1h1v4h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1z'/%3E%3Cpath fill='%23ff5458' d='M1 1h3v1h1v1h1V2h1V1h3v4H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1z'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box} :root{--ink:#142345;--paper:#fffdf1;--gold:#ffda46;--pad:clamp(23px,4.5vw,100px);--top:clamp(20px,4vh,60px);--shade:0 2px 0 #093578,0 3px 5px #05215477;--ease:cubic-bezier(.19,1,.22,1)}
 body{margin:0;color:white;background:#095ced;font-family:"Avenir Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
@@ -14,6 +34,10 @@ button{border:0;font:inherit;color:inherit;background:none;padding:0;cursor:poin
 button:focus-visible,[tabindex]:focus-visible{outline:3px dashed #ffb61b;outline-offset:6px}button:disabled{cursor:default}
 [hidden]{display:none!important}h1,h2,h3,h4,p{margin:0}svg,[data-sprite]{display:block;flex:none}svg{height:100%;width:100%;overflow:visible}
 #world{height:100vh;height:100dvh;width:100%;overflow:hidden;position:relative;isolation:isolate}
+.nojs-content{position:relative;z-index:60;max-width:860px;margin:24px auto;padding:clamp(22px,4vw,42px);background:#fffdf1;color:#142345;border:4px solid #142345;box-shadow:6px 6px 0 #052154;font-size:1rem;line-height:1.8}
+.nojs-content h2,.nojs-content h3{margin:.35em 0 .65em;color:#142345}
+.nojs-content p,.nojs-content ul{margin:.7em 0}
+.nojs-content a{color:#142345;font-weight:800}
 #scenery,.shading,#air,#curtain,#game,#field,#reveal,main,main>section{position:absolute;inset:0;width:100%;height:100%}
 #scenery{pointer-events:none;transform-origin:55% 62%;will-change:transform}
 #scenery img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:fill}
@@ -28,8 +52,8 @@ header{z-index:5;top:max(var(--top),env(safe-area-inset-top));animation:enter .6
 .health{gap:5px}.health i{width:clamp(20px,1.8vw,32px);filter:drop-shadow(0 2px 0 #13367488);transition:transform .16s}
 .player:hover i,.player.pet i{animation:bounce .5s steps(5) both}.health i:nth-child(2){animation-delay:.11s}.health i:nth-child(3){animation-delay:.22s}
 nav{gap:clamp(30px,3.3vw,66px);position:absolute;left:50%;transform:translateX(-50%)}
-nav button{line-height:1.4;position:relative;padding:10px 2px;white-space:nowrap;font-size:clamp(1rem,1.23vw,1.375rem);text-shadow:var(--shade);letter-spacing:.06em}
-nav button[aria-current],nav button:hover{color:var(--gold)}nav button[aria-current]::after{content:'';position:absolute;height:4px;background:var(--gold);bottom:0;left:2px;right:2px;box-shadow:0 2px 0 #073782}
+nav :is(button,a){display:block;text-decoration:none;color:inherit;line-height:1.4;position:relative;padding:10px 2px;white-space:nowrap;font-size:clamp(1rem,1.23vw,1.375rem);text-shadow:var(--shade);letter-spacing:.06em}
+nav :is(button,a)[aria-current],nav :is(button,a):hover{color:var(--gold)}nav :is(button,a)[aria-current]::after{content:'';position:absolute;height:4px;background:var(--gold);bottom:0;left:2px;right:2px;box-shadow:0 2px 0 #073782}
 .tools{gap:14px}
 .pixel{--fill:#fffdf0;--edge:#bccae0;--lip:#fff;display:inline-flex;align-items:center;justify-content:center;gap:.68em;position:relative;isolation:isolate;background:var(--ink);padding:0 1.35em .18em;min-height:clamp(52px,4.45vw,80px);font-size:clamp(1.04rem,1.35vw,1.55rem);letter-spacing:.045em;color:var(--ink);white-space:nowrap;clip-path:polygon(0 7px,4px 7px,4px 3px,8px 3px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 3px,calc(100% - 4px) 3px,calc(100% - 4px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 4px) calc(100% - 7px),calc(100% - 4px) calc(100% - 3px),calc(100% - 8px) calc(100% - 3px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 3px),4px calc(100% - 3px),4px calc(100% - 7px),0 calc(100% - 7px));transition:transform .15s steps(3),filter .16s}
 .pixel::before{content:'';position:absolute;inset:3px 3px 5px;z-index:-1;background:var(--fill);box-shadow:inset 0 -5px var(--edge),inset 0 4px var(--lip),inset 3px 0 #fff6,inset -3px 0 #0001;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
@@ -127,7 +151,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
 }
 @media(max-height:540px) and (min-aspect-ratio:1001/1000){
  :root{--top:14px}.hero{top:45%;left:6%;width:min(46vw,81vh)}
- .hello,.role,nav button,footer{font-size:.95rem}.hero h1{margin:8px 0 11px}.actions{margin-top:16px;gap:10px}.actions button{min-height:43px;min-width:0;font-size:.92rem;padding-inline:1em}
+ .hello,.role,nav :is(button,a),footer{font-size:.95rem}.hero h1{margin:8px 0 11px}.actions{margin-top:16px;gap:10px}.actions button{min-height:43px;min-width:0;font-size:.92rem;padding-inline:1em}
  .square{width:38px;height:38px}.player>[data-sprite]{width:35px}.health i{width:18px}
  #round .inside{padding:12px}.mascot{width:55px}
 }
@@ -149,23 +173,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
 @media(min-aspect-ratio:1001/1000) and (max-width:800px){.actions button{padding-inline:1em;min-width:0}.hero{width:47vw}}
 @media(max-height:380px){.hero{top:47%}.hello{font-size:.85rem}.actions{margin-top:10px}.location,.arcade{font-size:.88rem}}
 
-#resume{width:min(92vw,820px)}
-.cv .cv-section{position:static;width:auto;height:auto}
-.cv .cv-section h3{margin-top:1.65em}
-.cv-entry + .cv-entry{margin-top:1.4em}
-.cv-entry-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1em 1em}
-.cv-entry-heading h4{margin-top:.25em}
-.cv-date{color:#4a5a78;font-size:.875rem;font-variant-numeric:tabular-nums}
-.cv-entry p{margin:.6em 0}
-.cv-entry strong{color:var(--ink);margin-inline-end:.25em}
-.cv-contacts{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin:.85em 0;font-size:.94rem}
-.cv-contacts a{color:#164a91;overflow-wrap:anywhere;text-underline-offset:.2em}
-@media print{
- #resume[open]{width:100%}
- .cv h3,.cv-entry-heading{break-after:avoid}
- .cv .profile [data-sprite]{display:none}
- .cv{color:#151515;font-size:10.5pt;line-height:1.5}
-}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 #liveViewer {
   width: min(92vw, 425px, 43dvh);
@@ -208,12 +216,12 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
 }
 #world[data-view="home"] #route, #world[data-view="home"] #menu { display: none; }
 #route { gap: clamp(22px, 3.4vw, 65px); }
-#route button {
+#route a {
   font-size: clamp(1rem, 1.16vw, 1.25rem);
   text-shadow: 0 2px 0 #102248, 0 0 6px #0e183f;
 }
-#route button[aria-current]::after { display: none; }
-#route button::before {
+#route a[aria-current]::after { display: none; }
+#route a::before {
   content: "";
   position: absolute;
   width: 10px;
@@ -224,7 +232,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   box-shadow: inset 0 0 0 2px var(--paper), 0 0 0 2px var(--ink);
   z-index: 1;
 }
-#route button[aria-current]::before {
+#route a[aria-current]::before {
   background: var(--gold);
   box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold);
 }
@@ -309,7 +317,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   background: #86ccff;
 }
 .pass-emblem { width: 24px; }
-.pass-top h2 { font-size: 1.125rem; font-weight: 850; }
+.pass-top :is(h1,h2) { font-size: 1.125rem; font-weight: 850; }
 .pass-mark {
   margin-left: auto;
   font: 900 1.55rem/1 Menlo, Consolas, monospace;
@@ -342,7 +350,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   justify-items: center;
 }
 .portrait span { width: 84%; }
-.identity h3, .letter h2 {
+.identity h3, .letter :is(h1,h2) {
   font-size: clamp(1.75rem, 2.35vw, 2.4rem);
   letter-spacing: .04em;
   line-height: 1.2;
@@ -403,7 +411,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   background: repeating-linear-gradient(120deg,#c34a44 0 14px,transparent 14px 27px,#335892 27px 41px,transparent 41px 54px);
 }
 .letter { padding: var(--letter-pad); }
-.letter h2 { margin: .16em 0 .8em; }
+.letter :is(h1,h2) { margin: .16em 0 .8em; }
 .letter p { margin: .7em 0; line-height: 1.8; }
 .postage {
   position: relative;
@@ -484,7 +492,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
     gap: clamp(12px, 4vw, 25px);
   }
   #route.open { display: flex; }
-  #route button { font-size: .94rem; letter-spacing: 0; }
+  #route a { font-size: .94rem; letter-spacing: 0; }
   #route::before { bottom: 13px; left: 32px; right: 40px; }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 650px) {
@@ -520,7 +528,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   .career li div { flex-direction: column; }
   .career p { margin-top: 4px; }
   .letter { padding: 22px 19px; }
-  .letter h2 { margin-bottom: .55em; }
+  .letter :is(h1,h2) { margin-bottom: .55em; }
   .postage { width: 62px; margin-left: 30px; }
   .addresses > div { grid-template-columns: 1fr max-content; padding-block: 7px; gap: 0 4px; }
   .addresses button { grid-row: 1 / 3; grid-column: 2; }
@@ -655,7 +663,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   justify-content:flex-start;gap:11px;background:#a7d8f8;padding:11px var(--inner);border-bottom:3px solid var(--ink);
   box-shadow:inset 0 4px #e0f4ff,inset 0 -3px #7bb4e7
 }
-.room-title h2 {font-size:clamp(17px,1.35vw,21px);line-height:1.5;font-weight:850;letter-spacing:.035em}
+.room-title :is(h1,h2) {font-size:clamp(17px,1.35vw,21px);line-height:1.5;font-weight:850;letter-spacing:.035em}
 .room-title i {width:23px}
 .windows {width:7px;height:7px;background:var(--ink);box-shadow:-12px 0 var(--ink),-24px 0 var(--ink);margin-left:auto}
 #projects {
@@ -913,15 +921,15 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
 }
 </style>
 </head>
-<body>
+<body data-start-view="home">
 <div id="world" data-view="home">
   <div id="scenery" aria-hidden="true">
-    <picture id="day"><source media="(max-aspect-ratio: 1/1)" srcset="assets/phone.png"><img src="assets/day.png" fetchpriority="high" alt=""></picture>
-    <picture id="night"><source media="(max-aspect-ratio: 1/1)" srcset="assets/phone-night.png"><img src="assets/night.png" fetchpriority="low" alt=""></picture>
-    <img class="city-bg" id="cctv" alt="" src="assets/cctv.png">
-    <img class="city-bg" id="zun" alt="" src="assets/zun.png" fetchpriority="low">
+    <picture id="day"><source media="(max-aspect-ratio: 1/1)" srcset="/assets/phone.png"><img src="/assets/day.png" alt="" loading="eager" decoding="async" fetchpriority="high"></picture>
+    <picture id="night"><source media="(max-aspect-ratio: 1/1)" srcset="/assets/phone-night.png"><img src="/assets/night.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+    <img class="city-bg" id="cctv" alt="" src="/assets/cctv.png" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="city-bg" id="zun" alt="" src="/assets/zun.png" loading="lazy" decoding="async" fetchpriority="low">
     <div id="facadeLight"><i></i></div>
-    <img class="city-bg" id="palace" alt="" src="assets/palace.png" fetchpriority="low">
+    <img class="city-bg" id="palace" alt="" src="/assets/palace.png" loading="lazy" decoding="async" fetchpriority="low">
     <canvas id="reveal"></canvas>
   </div>
   <div class="shading"></div>
@@ -929,10 +937,10 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
   <header>
     <button class="player" data-go="home" aria-label="回到天台"><span data-sprite="kai"></span><span class="health"><i data-sprite="heart"></i><i data-sprite="heart"></i><i data-sprite="heart"></i></span></button>
     <nav id="route" aria-label="北京探索路线">
-      <button data-go="home">天台</button>
-      <button data-go="about">关于我</button>
-      <button data-go="work">HypeYo</button>
-      <button data-go="contact">联系我</button>
+      <a href="/" data-go="home">天台</a>
+      <a href="/about/" data-go="about">关于我</a>
+      <a href="/hypeyo/" data-go="work">HypeYo</a>
+      <a href="/contact/" data-go="contact">联系我</a>
     </nav>
     <div class="tools">
       <button id="sound" class="pixel square" aria-label="开启音乐" aria-pressed="false" title="开启音乐 (M)"><span data-sprite="mute"></span></button>
@@ -945,7 +953,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
     <section id="home" aria-label="像素天台">
       <div class="hero">
         <p class="hello"><span data-sprite="wave"></span><span data-edit-id="hello">嗨，我是巩凯旋</span></p>
-        <h1 aria-label="KAIXUAN"><span id="wordmark" aria-hidden="true"></span><i class="glint one"></i><i class="glint two"></i><i class="glint three"></i></h1>
+        <h1 aria-label="巩凯旋 Kaixuan Gong"><span id="wordmark" aria-hidden="true"></span><span class="visually-hidden">巩凯旋 · Kaixuan Gong</span><i class="glint one"></i><i class="glint two"></i><i class="glint three"></i></h1>
         <p class="role" data-edit-id="role">AI 产品经理 <b>×</b> 独立开发者</p>
         <div class="actions">
           <button class="pixel gold" data-go="about"><span data-sprite="play"></span>开始探索</button>
@@ -957,7 +965,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
         <button id="playGame" class="arcade"><span data-sprite="pad"></span>小游戏</button>
       </footer>
     </section>
-    <section id="about" class="stop" hidden aria-label="央视总部大楼 · 关于我" tabindex="-1">
+    <section id="about" class="stop" aria-label="央视总部大楼 · 关于我" tabindex="-1" hidden>
       <div class="station-space">
         <div class="pass paper">
           <div class="pass-top">
@@ -976,7 +984,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
             </div>
             <p class="pass-intro" data-edit-id="short-bio">在北京，晚上给自己的点子写代码。最近，我做了一个让你当偶像、让 AI 当粉丝的直播间。</p>
             <ol class="career">
-<li><div><strong data-edit-id="short-0">字节跳动 · 生活服务</strong><span>2025 — 至今</span></div><p data-edit-id="short-desc-0">负责风险风控与治理，探索 AI 在复杂业务场景中的应用。</p></li>
+            <li><div><strong data-edit-id="short-0">字节跳动 · 生活服务</strong><span>2025 — 至今</span></div><p data-edit-id="short-desc-0">负责风险风控与治理，探索 AI 在复杂业务场景中的应用。</p></li>
 <li><div><strong data-edit-id="short-1">字节跳动 · Seed</strong><span>2025</span></div><p data-edit-id="short-desc-1">参与 AI 办公及生产力产品的建设。</p></li>
 <li><div><strong data-edit-id="short-2">奇虎 360 · 纳米 AI</strong><span>2024 — 2025</span></div><p data-edit-id="short-desc-2">参与 AI 搜索及商业化产品建设。</p></li>
 <li><div><strong data-edit-id="short-3">山东财经大学</strong><span>2022 — 2026</span></div></li>
@@ -988,7 +996,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
         </div>
       </div>
     </section>
-    <section id="work" hidden aria-label="中国尊 · HypeYo">
+    <section id="work" aria-label="中国尊 · HypeYo" hidden>
       <div id="elevator" role="group" aria-label="中国尊电梯">
         <div class="lift-sign">
           <span class="building"><i data-sprite="pin"></i>中国尊</span>
@@ -1004,33 +1012,33 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
           <span class="windows" aria-hidden="true"></span>
         </div>
         <div id="projects" tabindex="0" role="region" aria-labelledby="roomTitle">
-          <div class="room" id="hypeyo" data-level="88" data-title="产品概览">
+          <section aria-label="88F · 产品概览" class="room" id="hypeyo" data-level="88" data-title="产品概览">
             <div class="premiere">
               <div class="identity-hype">
-                <h3><img src="assets/hypeyo-logo.png" width="1254" height="1254" alt="HypeYo"></h3>
+                <h3><img src="/assets/hypeyo-logo.png" width="1254" height="1254" alt="HypeYo" loading="lazy" decoding="async" fetchpriority="low"></h3>
                 <strong data-edit-id="hy-tag">一个属于你的 AI 粉丝世界。</strong>
               </div>
               <div class="cinema">
                 <button id="playTrailer" aria-label="播放 HypeYo 宣传片，时长 48 秒">
-                  <img src="assets/hypeyo-poster.jpg" alt="" width="1280" height="720">
+                  <img src="/assets/hypeyo-poster.jpg" alt="HypeYo 宣传片封面：偶像站在聚光灯下，与 AI 粉丝实时互动" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                   <span class="screen-play"><i data-sprite="play"></i>播放宣传片</span>
                   <span class="runtime">0:48</span>
                 </button>
-                <video id="trailer" src="assets/hypeyo-trailer.mp4" controls playsinline preload="none" hidden aria-label="HypeYo 宣传片"></video>
+                <video id="trailer" src="/assets/hypeyo-trailer.mp4" controls playsinline preload="none" hidden aria-label="HypeYo 宣传片"></video>
               </div>
               <div class="ticket">
                 <a class="pixel gold small" id="tryHype" href="https://testflight.apple.com/join/m8MKSzBM" target="_blank" rel="noopener noreferrer">体验 HypeYo</a>
                 <small>iOS Beta · TestFlight</small>
               </div>
               <button class="handset" id="livePreview" data-shot="直播间" aria-label="放大 HypeYo 直播间截图" aria-haspopup="dialog">
-                <img src="assets/hypeyo-live.jpg" alt="HypeYo 直播间里，粉丝发来弹幕，David 送出皇冠礼物" width="850" height="1850">
+                <img src="/assets/hypeyo-live.jpg" alt="HypeYo 直播间里，粉丝发来弹幕，David 送出皇冠礼物" width="850" height="1850" loading="lazy" decoding="async" fetchpriority="low">
               </button>
               <p data-edit-id="hy-lead">HypeYo 是一款基于大语言模型与 Multi-Agent 架构打造的 AI 偶像人生模拟器。用户可以成为自己世界中的偶像，通过直播、话题挑战、粉丝群聊及私聊，与拥有独立人格、长期记忆和自主行为的 AI 粉丝建立联系，经营属于自己的虚拟粉丝生态。</p>
             </div>
             <p id="trailerError" role="status" hidden>视频暂时无法播放。<a download="HypeYo.mp4">下载宣传片</a></p>
-          </div>
+          </section>
 
-          <div class="room" id="chapter-1" data-level="70" data-title="产品理念" hidden>
+          <section aria-label="70F · 产品理念" class="room" id="chapter-1" data-level="70" data-title="产品理念" hidden>
             <blockquote><p data-edit-id="hy-1-0">现实世界中，大多数人习惯于成为观众，而 HypeYo 希望让每个人都有机会成为主角。</p></blockquote>
             <figure class="spotlight">
               <div class="pixel-scene" data-art="stage" aria-hidden="true"></div>
@@ -1039,35 +1047,35 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
             <p data-edit-id="hy-1-1">不同于传统 AI 聊天产品，HypeYo 不再局限于人与单个 AI 角色之间的互动，而是尝试构建一个由多个 AI Agent 组成的虚拟社会。</p>
             <p data-edit-id="hy-1-2">在这个世界中，每位粉丝都有自己的性格、喜好、记忆、人际关系与生活。他们不仅能够与用户互动，也能够彼此交流。即使用户离开，粉丝之间的故事依然可以继续发生。</p>
             <p data-edit-id="hy-1-3">用户既是这个世界的主角，也是这个世界的参与者与创造者。</p>
-          </div>
+          </section>
 
-          <div class="room" id="chapter-2" data-level="52" data-title="核心功能" hidden>
+          <section aria-label="52F · 核心功能" class="room" id="chapter-2" data-level="52" data-title="核心功能" hidden>
             <div id="featureKeys" role="group" aria-label="切换功能"></div>
             <div id="featureShow" aria-live="polite">
               <div class="feature">
                 <div class="shots">
                   <button class="handset" id="demoLive" data-shot="直播间" aria-label="放大直播间截图" aria-haspopup="dialog"></button>
-                  <button class="handset" aria-label="放大开播准备截图" aria-haspopup="dialog" data-shot="开播准备"><img src="assets/hypeyo-voice.jpg" width="1080" height="2348" alt="语音直播的开播准备界面"></button>
+                  <button class="handset" aria-label="放大开播准备截图" aria-haspopup="dialog" data-shot="开播准备"><img src="/assets/hypeyo-voice.jpg" width="1080" height="2348" alt="语音直播的开播准备界面" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h4 data-edit-id="hy-2-0">AI 虚拟直播</h4><p data-edit-id="hy-2-1">用户可以通过麦克风和摄像头开启直播，AI 粉丝能够理解主播的语言与画面内容，并通过实时弹幕、送礼等方式参与互动，营造具有真实反馈感的直播体验。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
               <div class="feature" hidden>
                 <div class="shots">
-                  <button class="handset" aria-label="放大挑战准备截图" aria-haspopup="dialog" data-shot="挑战准备"><img src="assets/hypeyo-voice-mission.jpg" width="1080" height="2348" alt="让 100 个 AI 相信我是百万富翁的挑战准备页"></button>
-                  <button class="handset" aria-label="放大开播截图" aria-haspopup="dialog" data-shot="开播" data-src-key="home"><img src="assets/hypeyo-home.jpg" width="1080" height="2348" alt="开播与话题挑战入口"></button>
+                  <button class="handset" aria-label="放大挑战准备截图" aria-haspopup="dialog" data-shot="挑战准备"><img src="/assets/hypeyo-voice-mission.jpg" width="1080" height="2348" alt="让 100 个 AI 相信我是百万富翁的挑战准备页" loading="lazy" decoding="async"></button>
+                  <button class="handset" aria-label="放大开播截图" aria-haspopup="dialog" data-shot="开播" data-src-key="home"><img src="/assets/hypeyo-home.jpg" width="1080" height="2348" alt="开播与话题挑战入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h4 data-edit-id="hy-2-2">话题挑战</h4><p data-edit-id="hy-2-3">通过不同的情境与任务，为直播引入目标和趣味性。例如，尝试让100位 AI 粉丝相信你是一位百万富翁，在互动中体验表达、表演与人设经营的乐趣。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
               <div class="feature" hidden>
                 <div class="shots">
-                  <button class="handset" aria-label="放大粉丝群聊截图" aria-haspopup="dialog" data-shot="粉丝群聊"><img src="assets/hypeyo-group.png" width="851" height="1848" alt="AI 粉丝在群里聊天、分享图片和赠送礼物"></button>
-                  <button class="handset" aria-label="放大消息截图" aria-haspopup="dialog" data-shot="消息" data-src-key="messages"><img src="assets/hypeyo-messages.jpg" width="1080" height="2348" alt="粉丝群入口"></button>
+                  <button class="handset" aria-label="放大粉丝群聊截图" aria-haspopup="dialog" data-shot="粉丝群聊"><img src="/assets/hypeyo-group.png" width="851" height="1848" alt="AI 粉丝在群里聊天、分享图片和赠送礼物" loading="lazy" decoding="async"></button>
+                  <button class="handset" aria-label="放大消息截图" aria-haspopup="dialog" data-shot="消息" data-src-key="messages"><img src="/assets/hypeyo-messages.jpg" width="1080" height="2348" alt="粉丝群入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h4 data-edit-id="hy-2-4">粉丝社群</h4><p data-edit-id="hy-2-5">每位 AI 粉丝不仅可以与用户私聊，也可以在粉丝群中自主交流、讨论话题、建立关系，让互动从单一对话发展为群体社交。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
               <div class="feature" hidden>
                 <div class="shots">
-                  <button class="handset" aria-label="放大记忆设置截图" aria-haspopup="dialog" data-shot="记忆设置"><img src="assets/hypeyo-memory.jpg" width="1080" height="2348" alt="记忆开关和记忆管理入口"></button>
+                  <button class="handset" aria-label="放大记忆设置截图" aria-haspopup="dialog" data-shot="记忆设置"><img src="/assets/hypeyo-memory.jpg" width="1080" height="2348" alt="记忆开关和记忆管理入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h4 data-edit-id="hy-2-6">长期记忆</h4><p data-edit-id="hy-2-7">AI 粉丝拥有独立的记忆体系，能够记住与用户的互动经历，以及粉丝之间发生的事件，使人物关系与社群故事具备连续性。</p></div>
               </div>
@@ -1076,9 +1084,9 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
                 <div class="feature-copy"><h4 data-edit-id="hy-2-8">自主世界演化</h4><p data-edit-id="hy-2-9">通过多 Agent 协作、事件驱动、人格设定与记忆机制，推动 AI 粉丝自主产生行为、发展关系，使虚拟世界不再完全依赖用户输入而运转。</p><button id="exploreWorld">探索粉丝关系网 ↓</button></div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="room" id="chapter-3" data-level="34" data-title="产品探索" hidden>
+          <section aria-label="34F · 产品探索" class="room" id="chapter-3" data-level="34" data-title="产品探索" hidden>
             <figure class="constellation">
               <figcaption><strong>AI 粉丝关系网</strong><small>概念演示 · 非实时数据</small></figcaption>
               <div id="fanMap" role="group" aria-label="点击 AI 粉丝，查看性格、记忆与关系">
@@ -1090,9 +1098,10 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
             </figure>
             <p data-edit-id="hy-3-0">HypeYo 尝试探索生成式 AI 从对话工具走向虚拟社会的可能性：</p>
             <ul><li data-edit-id="hy-3-1">从单 Agent 交互走向 Multi-Agent 社会模拟。</li><li data-edit-id="hy-3-2">从被动响应走向具备自主性的角色行为。</li><li data-edit-id="hy-3-3">从一次性内容生成走向长期记忆与关系演化。</li><li data-edit-id="hy-3-4">从用户消费内容走向用户参与和创造世界。</li></ul>
-          </div>
+            <p>从产品形态看，HypeYo 也是一次 AI 粉丝模拟器的探索：用户成为世界中的偶像，AI 粉丝拥有各自的性格、记忆与关系。</p>
+          </section>
 
-          <div class="room" id="chapter-4" data-level="16" data-title="关于项目" hidden>
+          <section aria-label="16F · 关于项目" class="room" id="chapter-4" data-level="16" data-title="关于项目" hidden>
             <div class="workbench">
               <div class="pixel-scene" data-art="studio" role="img" aria-label="像素插画，夜色中的独立开发工作台"></div>
               <h3>从构想到独立开发</h3>
@@ -1100,7 +1109,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
             <p data-edit-id="hy-4-0">HypeYo 是我独立设计与开发的消费级 AI 产品，涵盖产品定位、交互设计、实时多模态交互、多 Agent 架构、长期记忆系统、iOS 客户端开发及订阅商业化探索。</p>
             <div class="product-strip" role="group" aria-label="HypeYo 客户端界面，点击可放大">
               <figure data-ref="home"><figcaption>开播</figcaption></figure>
-              <figure><button class="handset" aria-label="放大世界截图" aria-haspopup="dialog" data-shot="世界"><img src="assets/hypeyo-world.jpg" width="1080" height="2348" alt="世界动态页的初始状态"></button><figcaption>世界</figcaption></figure>
+              <figure><button class="handset" aria-label="放大世界截图" aria-haspopup="dialog" data-shot="世界"><img src="/assets/hypeyo-world.jpg" width="1080" height="2348" alt="世界动态页的初始状态" loading="lazy" decoding="async"></button><figcaption>世界</figcaption></figure>
               <figure data-ref="messages"><figcaption>消息</figcaption></figure>
             </div>
             <blockquote><p data-edit-id="hy-4-1">我希望通过 HypeYo 探索一种新的 AI 原生娱乐形态：AI 不只是工具，也可以成为一个持续运转的虚拟世界的组成部分。</p></blockquote>
@@ -1109,7 +1118,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
               <button class="textBtn" id="toRoof">回到 88F</button>
               <button class="pixel gold small" data-go="contact">前往故宫角楼</button>
             </div>
-          </div>
+          </section>
         </div>
         <div class="room-travel">
           <button id="ascend"><i></i>上一层 <small></small></button>
@@ -1118,7 +1127,7 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
         </div>
       </div>
     </section>
-    <section id="contact" class="stop" hidden aria-label="故宫角楼 · 联系我" tabindex="-1">
+    <section id="contact" class="stop" aria-label="故宫角楼 · 联系我" tabindex="-1" hidden>
       <div class="station-space">
         <button id="moonWish" aria-label="点亮角楼上空的烟花" title="放一场烟花"></button>
         <div class="postcard paper">
@@ -1158,13 +1167,15 @@ article h4{margin-top:.72em}article p{margin-top:.22em}article .row{justify-cont
 </div>
 <dialog id="liveViewer" aria-labelledby="shotTitle">
   <div class="bar"><h2 id="shotTitle">HypeYo 直播间</h2><button class="exit" aria-label="关闭大图" data-sprite="close"></button></div>
-  <img alt="">
+  <img alt="" width="850" height="1850">
 </dialog>
 
 
 <div class="edit-hotzone"><button class="edit-toggle">编辑</button><button id="exportHtml">导出 HTML</button></div>
+<noscript><div class="nojs-content"><article class="nojs-article"><h2>巩凯旋 · Kaixuan Gong</h2><p>AI 产品经理、独立开发者，关注人工智能、产品设计与独立开发。代表作品是 HypeYo，一个属于你的 AI 粉丝世界。</p><p><a href="/about/">关于巩凯旋</a> · <a href="/hypeyo/">了解 HypeYo</a></p></article></div></noscript>
+<script type="application/json" id="route-metadata">{"home":{"title":"巩凯旋｜AI 产品经理 · 独立开发者","description":"巩凯旋的个人网站，关注人工智能、产品设计与独立开发。探索个人作品 HypeYo，一个属于你的 AI 粉丝世界。","canonical":"https://kaixuan-gong.github.io/","image":"https://kaixuan-gong.github.io/assets/og-kaixuan.jpg","schema":{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kaixuan-gong.github.io/#website","url":"https://kaixuan-gong.github.io/","name":"巩凯旋 · HypeYo","inLanguage":"zh-CN","description":"巩凯旋的个人网站，关注人工智能、产品设计与独立开发。","publisher":{"@id":"https://kaixuan-gong.github.io/about/#person"}},{"@type":"Person","@id":"https://kaixuan-gong.github.io/about/#person","name":"巩凯旋","alternateName":"Kaixuan Gong","jobTitle":"AI 产品经理 · 独立开发者","url":"https://kaixuan-gong.github.io/about/","description":"关注人工智能、产品设计与独立开发。"}]}},"about":{"title":"关于巩凯旋｜Kaixuan Gong","description":"关于巩凯旋（Kaixuan Gong）：AI 产品经理与独立开发者，关注人工智能、产品设计与独立开发。","canonical":"https://kaixuan-gong.github.io/about/","image":"https://kaixuan-gong.github.io/assets/og-kaixuan.jpg","schema":{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://kaixuan-gong.github.io/about/#profile","url":"https://kaixuan-gong.github.io/about/","name":"关于巩凯旋｜Kaixuan Gong","inLanguage":"zh-CN","mainEntity":{"@type":"Person","@id":"https://kaixuan-gong.github.io/about/#person","name":"巩凯旋","alternateName":"Kaixuan Gong","jobTitle":"AI 产品经理 · 独立开发者","url":"https://kaixuan-gong.github.io/about/","description":"关注人工智能、产品设计与独立开发。"}}},"work":{"title":"HypeYo｜AI 偶像人生模拟器","description":"HypeYo 是一款基于大语言模型与 Multi-Agent 架构打造的 AI 偶像人生模拟器。成为自己世界中的偶像，与拥有独立人格、长期记忆和自主行为的 AI 粉丝互动。","canonical":"https://kaixuan-gong.github.io/hypeyo/","image":"https://kaixuan-gong.github.io/assets/og-hypeyo.jpg","schema":{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://kaixuan-gong.github.io/hypeyo/#software","name":"HypeYo","applicationCategory":"EntertainmentApplication","operatingSystem":"iOS","inLanguage":"zh-CN","url":"https://kaixuan-gong.github.io/hypeyo/","image":"https://kaixuan-gong.github.io/assets/og-hypeyo.jpg","description":"HypeYo 是一款基于大语言模型与 Multi-Agent 架构打造的 AI 偶像人生模拟器。用户成为自己世界中的偶像，与拥有独立人格、长期记忆和自主行为的 AI 粉丝互动。","creator":{"@id":"https://kaixuan-gong.github.io/about/#person"}}},"contact":{"title":"联系巩凯旋｜Kaixuan Gong","description":"联系巩凯旋，欢迎交流人工智能、产品设计与 HypeYo。","canonical":"https://kaixuan-gong.github.io/contact/","image":"https://kaixuan-gong.github.io/assets/og-kaixuan.jpg","schema":{"@context":"https://schema.org","@type":"ContactPage","@id":"https://kaixuan-gong.github.io/contact/#contact","url":"https://kaixuan-gong.github.io/contact/","name":"联系巩凯旋","inLanguage":"zh-CN","mainEntity":{"@type":"Person","@id":"https://kaixuan-gong.github.io/about/#person","name":"巩凯旋","alternateName":"Kaixuan Gong","jobTitle":"AI 产品经理 · 独立开发者","url":"https://kaixuan-gong.github.io/about/","description":"关注人工智能、产品设计与独立开发。"}}}}</script>
 <script>'use strict';
-const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)]
+const $=(s,root=document)=>root.querySelector(s), $=(s,root=document)=>[...root.querySelectorAll(s)]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const ink='#142042'
 const palette={k:'#111c3a',n:'#233662',b:'#46558a',w:'#fffff5',l:'#bfdaff',g:'#84eac6',y:'#ffdb40',a:'#ffac22',t:'#ac4b2a',r:'#ff4254',d:'#b4204b',p:'#ff967c',s:'#ffcd91',o:'#eb792e',h:'#633d4a',v:'#937bff',m:'#f794ce',u:'#5faafe',i:'#262239'}
@@ -1213,7 +1224,7 @@ function icon(name){
  return '<svg aria-hidden="true" viewBox="0 0 '+size+' '+rows.length+'" shape-rendering="crispEdges">'+Object.entries(paths).map(([p,d])=>'<path fill="'+palette[p]+'" d="'+d+'"/>').join('')+'</svg>'
 }
 function setIcon(el,name){el.dataset.sprite=name;el.innerHTML=icon(name)}
-function paintIcons(root=document){$$('[data-sprite]',root).forEach(el=>setIcon(el,el.dataset.sprite))}
+function paintIcons(root=document){$('[data-sprite]',root).forEach(el=>setIcon(el,el.dataset.sprite))}
 const letters={
  K:'M0 0H2V3H3V2H4V1H5V0H7V2H6V3H5V4H4V5H5V6H6V7H7V9H5V8H4V7H3V6H2V9H0Z',
  A:'M0 9V2H1V1H2V0H5V1H6V2H7V9H5V6H2V9ZM2 4H5V2H2Z',
@@ -1297,8 +1308,8 @@ function showPresence(away) {
 
 function selectFan(index) {
   const fan = fanCast[index]
-  $$('#fanMap .fan').forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)))
-  $$('#fanMap g').forEach(group => group.classList.toggle('connected', group.dataset.ends.split(' ').includes(String(index))))
+  $('#fanMap .fan').forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)))
+  $('#fanMap g').forEach(group => group.classList.toggle('connected', group.dataset.ends.split(' ').includes(String(index))))
   $('#fanStory').innerHTML = '<div><strong>'+fan.name+' · '+fan.vibe+'</strong><small>点头像切换</small></div>'+
     '<p>'+fan.memory+'，'+fan.tie+'。</p>'
 }
@@ -1378,17 +1389,17 @@ function towerArt(scene) {
 }
 
 function selectFeature(index) {
-  $$('.feature').forEach((feature,i) => {
+  $('.feature').forEach((feature,i) => {
     feature.hidden = i !== index
     $('#featureKeys').children[i].setAttribute('aria-pressed',String(i === index))
   })
 }
 
 function buildExhibits() {
-  for (const host of $$('[data-art]')) host.innerHTML = towerArt(host.dataset.art)
+  for (const host of $('[data-art]')) host.innerHTML = towerArt(host.dataset.art)
   buildConstellation()
   $('#exploreWorld').onclick = () => goToFloor(3,true)
-  $$('.feature').forEach((feature,i) => {
+  $('.feature').forEach((feature,i) => {
     const item = document.createElement('button')
     item.textContent = $('h4',feature).textContent
     item.onclick = () => {
@@ -1397,7 +1408,7 @@ function buildExhibits() {
       projectTrack.scrollTop = 0
     }
     $('#featureKeys').append(item)
-    const shots = $$('.handset',feature)
+    const shots = $('.handset',feature)
     if (shots.length < 2) return
     const controls = $('.photo-switch',feature)
     function choose(n) {
@@ -1418,7 +1429,7 @@ function buildExhibits() {
 }
 
 const projectTrack = $('#projects')
-const projects = $$('.room', projectTrack).map(room => ({
+const projects = $('.room', projectTrack).map(room => ({
   room, floor: Number(room.dataset.level), title: room.dataset.title
 }))
 const elevator = $('#elevator')
@@ -1447,11 +1458,11 @@ function setupHypeYo() {
     cover.hidden = false
   })
   $('#demoLive').append($('#livePreview img').cloneNode())
-  for (const figure of $$('.product-strip [data-ref]')) {
+  for (const figure of $('.product-strip [data-ref]')) {
     const button = $('[data-src-key="'+figure.dataset.ref+'"]').cloneNode(true)
     figure.prepend(button)
   }
-  for (const shot of $$('.handset')) {
+  for (const shot of $('.handset')) {
     shot.onclick = () => {
       pauseProjectVideos()
       const source = $('img', shot)
@@ -1481,7 +1492,7 @@ function showVideoError() {
 }
 
 function pauseProjectVideos(except = null) {
-  for (const video of $$('video')) if (video !== except && !video.paused) video.pause()
+  for (const video of $('video')) if (video !== except && !video.paused) video.pause()
 }
 
 function closeStops() {
@@ -1649,7 +1660,7 @@ function resize(){
  updateCityLayout()
  $('#pet').style.top=w/h>2? (54-8*w/h/1.78)+'%':''
 }
-for(const img of $$('#scenery img'))img.addEventListener('load',redrawCity)
+for(const img of $('#scenery img'))img.addEventListener('load',redrawCity)
 addEventListener('resize',resize)
 document.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'||reduce.matches||view==='game'||changing)return
@@ -1903,14 +1914,16 @@ function updateCityLayout() {
 
 function updateView(to) {
   view = to
+  if (to !== 'game') updateRouteHead(to)
+  setMainHeading(to === 'game' ? 'home' : to)
   const place = destinations[to]
   world.dataset.view = to
   world.toggleAttribute('data-interior', Boolean(place))
-  for (const section of $$('main > section, #game')) section.hidden = section.id !== to
+  for (const section of $('main > section, #game')) section.hidden = section.id !== to
   $('header').hidden = to === 'game'
   $('.placename').hidden = !place || to === 'work'
   $('#landmark').textContent = place?.name || ''
-  for (const item of $$('#route button')) {
+  for (const item of $('#route a')) {
     if (item.dataset.go === to) item.setAttribute('aria-current','page')
     else item.removeAttribute('aria-current')
   }
@@ -1931,7 +1944,7 @@ function initContacts() {
   const email = $('#emailAddress')
   $('#writeMail').href = email.href
   let messageTimeout
-  for (const button of $$('[data-copy]')) {
+  for (const button of $('[data-copy]')) {
     const field = $('#' + button.dataset.copy)
     const label = '邮箱'
     button.setAttribute('aria-label','复制' + label)
@@ -2098,8 +2111,12 @@ function flyThrough(ctx, from, to, p, dusk) {
 
 
 // The sheet and text stay in the DOM. Quantise only the moving camera.
-async function travel(to) {
+async function travel(to, { syncHistory = true } = {}) {
   if (changing || to === view) { closeMenu(); return }
+  if (routePaths[to]) {
+    if (syncHistory && location.pathname !== routePaths[to]) history.pushState({view: to}, '', routePaths[to])
+    updateRouteHead(to)
+  }
   const source = view
   changing = true
   closeMenu()
@@ -2275,10 +2292,10 @@ $('#playGame').onclick=()=>travel('game')
 $('#quit').onclick=$('#back').onclick=()=>{endGame();travel('home')}
 
 const original=document.documentElement.cloneNode(true)
-$$('#edited-text, #scenery canvas:not(#reveal)',original).forEach(n=>n.parentNode.removeChild(n))
+$('#edited-text, #scenery canvas:not(#reveal)',original).forEach(n=>n.parentNode.removeChild(n))
 let music=false,audio,bgm,beat=0
 function note(midi,delay=0,length=.16,gain=.024,timbre='square'){
- if(!music||!audio||document.hidden||$$('video').some(video=>!video.paused && !video.hidden))return
+ if(!music||!audio||document.hidden||$('video').some(video=>!video.paused && !video.hidden))return
  const osc=audio.createOscillator(),env=audio.createGain(),t=audio.currentTime+delay
  osc.type=timbre;osc.frequency.value=440*2**((midi-69)/12)
  env.gain.setValueAtTime(.00001,t);env.gain.linearRampToValueAtTime(gain,t+.013)
@@ -2319,7 +2336,10 @@ $('#sound').onclick=toggleAudio
 $('#light').onclick=e=>dissolve(e.clientX,e.clientY)
 buildTower()
 initContacts()
-for(const el of $$('[data-go]'))el.onclick=()=>travel(el.dataset.go)
+for(const el of $('[data-go]'))el.onclick=event=>{
+ if(el instanceof HTMLAnchorElement)event.preventDefault()
+ travel(el.dataset.go)
+}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))closeMenu()})
 function clock(){
  $('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Shanghai',hour12:false})
@@ -2330,27 +2350,27 @@ const editor={
  load(){
   let data={}
   try{data=JSON.parse(localStorage.getItem(this.key)||'{}')}catch{}
-  $$('#edited-text').forEach(node=>{data={...JSON.parse(node.textContent),...data}})
-  for(const el of $$('[data-edit-id]')){const value=data[el.dataset.editId];if(typeof value==='string')el.textContent=value}
+  $('#edited-text').forEach(node=>{data={...JSON.parse(node.textContent),...data}})
+  for(const el of $('[data-edit-id]')){const value=data[el.dataset.editId];if(typeof value==='string')el.textContent=value}
  },
- data(){return Object.fromEntries($$('[data-edit-id]').map(el=>[el.dataset.editId,el.textContent]))},
+ data(){return Object.fromEntries($('[data-edit-id]').map(el=>[el.dataset.editId,el.textContent]))},
  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data()))}catch{}},
  toggle(){
   if(this.active)this.save()
   this.active=!this.active;document.body.classList.toggle('editing',this.active)
   $('.edit-toggle').textContent=this.active?'完成':'编辑'
-  $$('[data-edit-id]').forEach(el=>el.contentEditable=this.active?'plaintext-only':'false')
+  $('[data-edit-id]').forEach(el=>el.contentEditable=this.active?'plaintext-only':'false')
  },
  async export(){
   const clone=original.cloneNode(true)
   clone.dataset.editVersion='export-'+Date.now()
   const data=this.data()
-  for(const el of $$('[data-edit-id]',clone)){el.textContent=data[el.dataset.editId];el.contentEditable='false'}
+  for(const el of $('[data-edit-id]',clone)){el.textContent=data[el.dataset.editId];el.contentEditable='false'}
   const saved=document.createElement('script')
   saved.type='application/json';saved.id='edited-text';saved.textContent=JSON.stringify(data).replaceAll('<','\\u003c')
   $('body',clone).prepend(saved)
   try{
-   await Promise.all($$('img[src],source[srcset],video[src]',clone).map(async el=>{
+   await Promise.all($('img[src],source[srcset],video[src]',clone).map(async el=>{
     const attr=el.tagName==='SOURCE'?'srcset':'src',src=el.getAttribute(attr)
     if(src.startsWith('data:'))return
     const response=await fetch(src)
@@ -2370,12 +2390,62 @@ document.addEventListener('focusout',e=>{
  if(editor.active&&e.target.hasAttribute?.('data-edit-id'))editor.save()
 })
 $('#exportHtml').onclick=()=>editor.export()
+
+const routePaths={home:'/',about:'/about/',work:'/hypeyo/',contact:'/contact/'}
+function viewFromPath(path){
+ const clean=path.replace(/\/+$/,'')||'/'
+ return ({'/':'home','/about':'about','/hypeyo':'work','/contact':'contact'})[clean]||'home'
+}
+function updateRouteHead(view){
+ const data=JSON.parse($('#route-metadata').textContent)[view]
+ if(!data)return
+ document.title=data.title
+ const description=$('meta[name="description"]')
+ if(description)description.content=data.description
+ const canonical=$('link[rel="canonical"]')
+ if(canonical)canonical.href=data.canonical
+ const set=(selector,value,attribute='content')=>{const node=$(selector);if(node)node.setAttribute(attribute,value)}
+ set('meta[property="og:title"]',data.title)
+ set('meta[property="og:description"]',data.description)
+ set('meta[property="og:url"]',data.canonical)
+ set('meta[property="og:image"]',data.image)
+ set('meta[name="twitter:title"]',data.title)
+ set('meta[name="twitter:description"]',data.description)
+ set('meta[name="twitter:image"]',data.image)
+ $('#structured-data').textContent=JSON.stringify(data.schema).replaceAll('<','\\u003c')
+}
+function replaceHeading(node,tagName){
+ if(!node||node.tagName.toLowerCase()===tagName)return node
+ const next=document.createElement(tagName)
+ for(const attr of node.attributes)next.setAttribute(attr.name,attr.value)
+ while(node.firstChild)next.append(node.firstChild)
+ node.replaceWith(next)
+ return next
+}
+function setMainHeading(view){
+ const targets={
+  home:$('.hero h1,.hero h2'),
+  about:$('.pass-top h1,.pass-top h2'),
+  work:$('#roomTitle'),
+  contact:$('.letter h1,.letter h2')
+ }
+ for(const [key,selector] of Object.entries(targets))replaceHeading(selector,key===view?'h1':'h2')
+}
+const initialView=viewFromPath(location.pathname)
+history.replaceState({view:initialView},'',routePaths[initialView])
+updateRouteHead(initialView)
+updateView(initialView)
+addEventListener('popstate',()=>{
+ const nextView=viewFromPath(location.pathname)
+ updateRouteHead(nextView)
+ if(nextView!==view)travel(nextView,{syncHistory:false})
+})
 addEventListener('keydown',e=>{
  const key=e.key.toLowerCase()
  if(e.metaKey||e.ctrlKey){if(key==='s'&&editor.active){e.preventDefault();editor.save()}return}
  if(e.isComposing||e.altKey||liveViewer.open)return
  if(e.target.tagName==='VIDEO'&&key!=='escape')return
- if(key==='escape'&&(document.fullscreenElement||$$('video').some(video=>video.webkitDisplayingFullscreen)))return
+ if(key==='escape'&&(document.fullscreenElement||$('video').some(video=>video.webkitDisplayingFullscreen)))return
  if(e.target.isContentEditable){
   if(key==='escape'){e.preventDefault();e.target.blur();editor.save()}
   return
