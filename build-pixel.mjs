@@ -158,7 +158,6 @@ function promoteSceneImages(html, view) {
   const productFirstView = view === 'work'
   html = html.replace(/<img src="assets\/hypeyo-logo\.png"[^>]*>/, tag => setImageLoad(tag, { eager: productFirstView, priority: productFirstView }))
   html = html.replace(/<img src="assets\/hypeyo-poster\.jpg"[^>]*>/, tag => setImageLoad(tag, { eager: productFirstView, priority: productFirstView }))
-  html = html.replace(/<img src="assets\/hypeyo-live\.jpg"[^>]*>/, tag => setImageLoad(tag, { eager: productFirstView, priority: productFirstView }))
   return html
 }
 

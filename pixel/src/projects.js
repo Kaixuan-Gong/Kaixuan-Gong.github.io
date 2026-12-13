@@ -25,7 +25,6 @@ function setupHypeYo() {
     trailer.hidden = true
     cover.hidden = false
   })
-  $('#demoLive').append($('#livePreview img').cloneNode())
   for (const figure of $$('.product-strip [data-ref]')) {
     const button = $('[data-src-key="'+figure.dataset.ref+'"]').cloneNode(true)
     figure.prepend(button)
