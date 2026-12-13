@@ -102,7 +102,7 @@ function setHeadings(html, view) {
   const headings = [
     { view: 'home', re: /<h1 aria-label="巩凯旋 Kaixuan Gong">[\s\S]*?<\/h1>/ },
     { view: 'about', re: /<h2>关于我<\/h2>/ },
-    { view: 'work', re: /<h2 id="roomTitle" aria-live="polite" aria-atomic="true">[\s\S]*?<\/h2>/ },
+    { view: 'work', re: /<h2 id="roomTitle">[\s\S]*?<\/h2>/ },
     { view: 'contact', re: /<h2>联系我<\/h2>/ }
   ]
   for (const item of headings) {

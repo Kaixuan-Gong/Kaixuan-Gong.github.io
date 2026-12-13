@@ -166,7 +166,6 @@ addEventListener('keydown',e=>{
  if(key==='e'&&view!=='game'){editor.toggle();return}
  if(changing)return
  if(key==='escape'){
-  if(view==='work' && elevator.classList.contains('open')){closeStops();$('#showStops').focus();return}
   if($('nav').classList.contains('open')){closeMenu();return}
   if(view==='game')endGame()
   travel('home');return
@@ -174,9 +173,6 @@ addEventListener('keydown',e=>{
  if(key==='m'&&!e.repeat)toggleAudio()
  if(view==='game'){held.add(e.key);return}
  if(view==='home'&&key==='n')dissolve()
- if(view==='work'&&['ArrowLeft','ArrowRight'].includes(e.key)){
-  e.preventDefault();goToFloor(clamp(selected+(e.key==='ArrowLeft'?-1:1),0,projects.length-1),true)
- }
 })
 paintIcons();logo();editor.load();clock();setInterval(clock,1000);resize();requestAnimationFrame(render)
 

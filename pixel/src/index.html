@@ -8,13 +8,11 @@
 <style>/*STYLE*/</style>
 <noscript><style>
 body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
-#world,header,#world #route,main,main>section,main div,main article,main ol,main li,main p,main h1,main h2,main h3,main strong,main span,main a,main blockquote,main ul,main footer,#projects .room[hidden],#featureShow .feature[hidden]{all:revert!important}
+#world,header,#world #route,main,main>section,main div,main article,main ol,main li,main p,main h1,main h2,main h3,main strong,main span,main a,main blockquote,main ul,main footer{all:revert!important}
 #world #route,main{display:block!important;margin:1em auto!important;width:min(90%,42em)!important}
 #route a{all:revert!important;margin-right:1em!important}
-#world main>section[hidden],#world button,#world canvas,#world #scenery,#world .shading,#world .edit-hotzone,.edit-hotzone,#world .tools,#world .room-title,#world #elevator,#world figure,#world .room-travel,#world .portrait,#world .glint,#world .cinema,#world .windows,#world .health,#world .feature .shots,#world main [hidden]:not(.room):not(.feature){display:none!important}
-#world #projects .room:before{content:attr(data-title);display:block;font-size:1.35em;font-weight:bold;margin:1em 0}
+#world main>section[hidden],#world button,#world canvas,#world #scenery,#world .shading,#world .edit-hotzone,.edit-hotzone,#world .tools,#world figure,#world .portrait,#world .glint,#world .cinema,#world .windows,#world .health,#world .feature .shots,#world main [hidden]:not(.room):not(.feature){display:none!important}
 #world .identity-hype img{all:revert!important;width:110px!important;height:auto!important}
-#world #projects .room[hidden],#world #featureShow .feature[hidden]{display:block!important}
 </style></noscript>
 </head>
 <body data-start-view="__VIEW__">
@@ -24,7 +22,9 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
     <picture id="night"><source media="(max-aspect-ratio: 1/1)" srcset="assets/phone-night.png"><img src="assets/night.png" loading="lazy" decoding="async" fetchpriority="low" alt=""></picture>
     <img class="city-bg" id="cctv" alt="" src="assets/cctv.png" loading="lazy" decoding="async" fetchpriority="low">
     <img class="city-bg" id="zun" alt="" src="assets/zun.png" loading="lazy" decoding="async" fetchpriority="low">
-    <div id="facadeLight"><i></i></div>
+    <div id="facadeLight">
+      <span class="floor-note"><b id="readout">88F</b><span id="floorName">产品概览</span></span>
+    </div>
     <img class="city-bg" id="palace" alt="" src="assets/palace.png" loading="lazy" decoding="async" fetchpriority="low">
     <canvas id="reveal"></canvas>
   </div>
@@ -93,37 +93,24 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
       </div>
     </section>
     <section id="work" hidden aria-label="中国尊 · HypeYo">
-      <div id="elevator" role="group" aria-label="中国尊电梯">
-        <div class="lift-sign">
-          <span class="building"><i data-sprite="pin"></i>中国尊</span>
-          <div class="floor-display" aria-hidden="true"><i></i><b id="readout">88</b><span id="floorDigits"></span></div>
-          <button id="showStops" aria-controls="liftKeys" aria-expanded="false">选楼层</button>
-        </div>
-        <div id="liftKeys"></div>
-      </div>
-      <article class="paper exhibit">
-        <div class="room-title">
-          <i data-sprite="star"></i>
-          <h2 id="roomTitle" aria-live="polite" aria-atomic="true">88F · 产品概览</h2>
-          <span class="windows" aria-hidden="true"></span>
-        </div>
-        <div id="projects" tabindex="0" role="region" aria-labelledby="roomTitle">
+      <article class="exhibit" aria-labelledby="roomTitle">
+        <div id="projects" tabindex="0" role="region" aria-label="HypeYo 产品介绍">
           <div class="room" id="hypeyo" data-level="88" data-title="产品概览">
             <div class="premiere">
               <div class="identity-hype">
-                <h2><img src="assets/hypeyo-logo.png" width="1254" height="1254" alt="HypeYo" loading="lazy" decoding="async"></h2>
+                <h2 id="roomTitle"><img src="assets/hypeyo-logo.png" width="1254" height="1254" alt="HypeYo" loading="lazy" decoding="async"></h2>
                 <strong data-edit-id="hy-tag">一个属于你的 AI 粉丝世界。</strong>
               </div>
               <div class="cinema">
                 <button id="playTrailer" aria-label="播放 HypeYo 宣传片，时长 48 秒">
                   <img src="assets/hypeyo-poster.jpg" alt="HypeYo 宣传片封面：偶像站在聚光灯下，与 AI 粉丝实时互动" width="1280" height="720" loading="lazy" decoding="async">
-                  <span class="screen-play"><i data-sprite="play"></i>播放宣传片</span>
+                  <span class="screen-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8Q6 2 8.5 3.5l12 7q2.5 1.5 0 3l-12 7Q6 22 6 19.2Z"/></svg></span>
                   <span class="runtime">0:48</span>
                 </button>
                 <video id="trailer" src="assets/hypeyo-trailer.mp4" controls playsinline preload="none" hidden aria-label="HypeYo 宣传片"></video>
               </div>
               <div class="ticket">
-                <a class="pixel gold small" id="tryHype" href="https://testflight.apple.com/join/m8MKSzBM" target="_blank" rel="noopener noreferrer">体验 HypeYo</a>
+                <a id="tryHype" href="https://testflight.apple.com/join/m8MKSzBM" target="_blank" rel="noopener noreferrer">体验 HypeYo<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 14 14 4M4 4h10v10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></a>
                 <small>iOS Beta · TestFlight</small>
               </div>
               <button class="handset" id="livePreview" data-shot="直播间" aria-label="放大 HypeYo 直播间截图" aria-haspopup="dialog">
@@ -134,20 +121,17 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
             <p id="trailerError" role="status" hidden>视频暂时无法播放。<a download="HypeYo.mp4">下载宣传片</a></p>
           </div>
 
-          <div class="room" id="chapter-1" data-level="70" data-title="产品理念" hidden>
+          <div class="room" id="chapter-1" data-level="70" data-title="产品理念">
+            <h2 class="chapter-name">产品理念</h2>
             <blockquote><p data-edit-id="hy-1-0">现实世界中，大多数人习惯于成为观众，而 HypeYo 希望让每个人都有机会成为主角。</p></blockquote>
-            <figure class="spotlight">
-              <div class="pixel-scene" data-art="stage" aria-hidden="true"></div>
-              <figcaption>你是舞台上的偶像，AI 是台下的粉丝。</figcaption>
-            </figure>
             <p data-edit-id="hy-1-1">不同于传统 AI 聊天产品，HypeYo 不再局限于人与单个 AI 角色之间的互动，而是尝试构建一个由多个 AI Agent 组成的虚拟社会。</p>
             <p data-edit-id="hy-1-2">在这个世界中，每位粉丝都有自己的性格、喜好、记忆、人际关系与生活。他们不仅能够与用户互动，也能够彼此交流。即使用户离开，粉丝之间的故事依然可以继续发生。</p>
             <p data-edit-id="hy-1-3">用户既是这个世界的主角，也是这个世界的参与者与创造者。</p>
           </div>
 
-          <div class="room" id="chapter-2" data-level="52" data-title="核心功能" hidden>
-            <div role="group" aria-label="切换功能" id="featureKeys"></div>
-            <div id="featureShow" aria-live="polite">
+          <div class="room" id="chapter-2" data-level="52" data-title="核心功能">
+            <h2 class="chapter-name">核心功能</h2>
+            <div id="featureShow">
               <div class="feature">
                 <div class="shots">
                   <button class="handset" id="demoLive" data-shot="直播间" aria-label="放大直播间截图" aria-haspopup="dialog"></button>
@@ -155,34 +139,42 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
                 </div>
                 <div class="feature-copy"><h3 data-edit-id="hy-2-0">AI 虚拟直播</h3><p data-edit-id="hy-2-1">用户可以通过麦克风和摄像头开启直播，AI 粉丝能够理解主播的语言与画面内容，并通过实时弹幕、送礼等方式参与互动，营造具有真实反馈感的直播体验。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
-              <div class="feature" hidden>
+              <div class="feature">
                 <div class="shots">
                   <button class="handset" aria-label="放大挑战准备截图" aria-haspopup="dialog" data-shot="挑战准备"><img src="assets/hypeyo-voice-mission.jpg" width="1080" height="2348" alt="让 100 个 AI 相信我是百万富翁的挑战准备页" loading="lazy" decoding="async"></button>
                   <button class="handset" aria-label="放大开播截图" aria-haspopup="dialog" data-shot="开播" data-src-key="home"><img src="assets/hypeyo-home.jpg" width="1080" height="2348" alt="开播与话题挑战入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h3 data-edit-id="hy-2-2">话题挑战</h3><p data-edit-id="hy-2-3">通过不同的情境与任务，为直播引入目标和趣味性。例如，尝试让100位 AI 粉丝相信你是一位百万富翁，在互动中体验表达、表演与人设经营的乐趣。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
-              <div class="feature" hidden>
+              <div class="feature">
                 <div class="shots">
                   <button class="handset" aria-label="放大粉丝群聊截图" aria-haspopup="dialog" data-shot="粉丝群聊"><img src="assets/hypeyo-group.png" width="851" height="1848" alt="AI 粉丝在群里聊天、分享图片和赠送礼物" loading="lazy" decoding="async"></button>
                   <button class="handset" aria-label="放大消息截图" aria-haspopup="dialog" data-shot="消息" data-src-key="messages"><img src="assets/hypeyo-messages.jpg" width="1080" height="2348" alt="粉丝群入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h3 data-edit-id="hy-2-4">粉丝社群</h3><p data-edit-id="hy-2-5">每位 AI 粉丝不仅可以与用户私聊，也可以在粉丝群中自主交流、讨论话题、建立关系，让互动从单一对话发展为群体社交。</p><div class="photo-switch" role="group" aria-label="切换界面"></div></div>
               </div>
-              <div class="feature" hidden>
+              <div class="feature">
                 <div class="shots">
                   <button class="handset" aria-label="放大记忆设置截图" aria-haspopup="dialog" data-shot="记忆设置"><img src="assets/hypeyo-memory.jpg" width="1080" height="2348" alt="记忆开关和记忆管理入口" loading="lazy" decoding="async"></button>
                 </div>
                 <div class="feature-copy"><h3 data-edit-id="hy-2-6">长期记忆</h3><p data-edit-id="hy-2-7">AI 粉丝拥有独立的记忆体系，能够记住与用户的互动经历，以及粉丝之间发生的事件，使人物关系与社群故事具备连续性。</p></div>
               </div>
-              <div class="feature" hidden>
-                <figure><div class="pixel-scene" aria-hidden="true" data-art="world"></div><figcaption>概念示意</figcaption></figure>
-                <div class="feature-copy"><h3 data-edit-id="hy-2-8">自主世界演化</h3><p data-edit-id="hy-2-9">通过多 Agent 协作、事件驱动、人格设定与记忆机制，推动 AI 粉丝自主产生行为、发展关系，使虚拟世界不再完全依赖用户输入而运转。</p><button id="exploreWorld">探索粉丝关系网 ↓</button></div>
+              <div class="feature">
+                <figure class="shots orbit">
+                  <svg viewBox="0 0 200 250" aria-hidden="true" fill="none">
+                    <g stroke="currentColor" opacity=".45"><ellipse cx="100" cy="125" rx="69" ry="115" transform="rotate(28 100 125)"/><ellipse cx="100" cy="125" rx="69" ry="115" transform="rotate(-28 100 125)"/><circle cx="100" cy="125" r="67"/></g>
+                    <g fill="currentColor"><circle cx="150" cy="24" r="6"/><circle cx="28" cy="147" r="5"/><circle cx="150" cy="226" r="4"/><circle cx="157" cy="90" r="5"/></g>
+                    <path fill="currentColor" d="M100 85Q104 121 140 125Q104 129 100 165Q96 129 60 125Q96 121 100 85"/>
+                  </svg>
+                  <figcaption>概念示意</figcaption>
+                </figure>
+                <div class="feature-copy"><h3 data-edit-id="hy-2-8">自主世界演化</h3><p data-edit-id="hy-2-9">通过多 Agent 协作、事件驱动、人格设定与记忆机制，推动 AI 粉丝自主产生行为、发展关系，使虚拟世界不再完全依赖用户输入而运转。</p></div>
               </div>
             </div>
           </div>
 
-          <div class="room" id="chapter-3" data-level="34" data-title="产品探索" hidden>
+          <div class="room" id="chapter-3" data-level="34" data-title="产品探索">
+            <h2 class="chapter-name">产品探索</h2>
             <figure class="constellation">
               <figcaption><strong>AI 粉丝关系网</strong><small>概念演示 · 非实时数据</small></figcaption>
               <div id="fanMap" role="group" aria-label="点击 AI 粉丝，查看性格、记忆与关系">
@@ -196,11 +188,8 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
             <ul><li data-edit-id="hy-3-1">从单 Agent 交互走向 Multi-Agent 社会模拟。</li><li data-edit-id="hy-3-2">从被动响应走向具备自主性的角色行为。</li><li data-edit-id="hy-3-3">从一次性内容生成走向长期记忆与关系演化。</li><li data-edit-id="hy-3-4">从用户消费内容走向用户参与和创造世界。</li></ul>
           </div>
 
-          <div class="room" id="chapter-4" data-level="16" data-title="关于项目" hidden>
-            <div class="workbench">
-              <div class="pixel-scene" data-art="studio" role="img" aria-label="像素插画，夜色中的独立开发工作台"></div>
-              <h3>从构想到独立开发</h3>
-            </div>
+          <div class="room" id="chapter-4" data-level="16" data-title="关于项目">
+            <h2 class="chapter-name">关于项目</h2>
             <p data-edit-id="hy-4-0">HypeYo 是我独立设计与开发的消费级 AI 产品，涵盖产品定位、交互设计、实时多模态交互、多 Agent 架构、长期记忆系统、iOS 客户端开发及订阅商业化探索。</p>
             <div class="product-strip" role="group" aria-label="HypeYo 客户端界面，点击可放大">
               <figure data-ref="home"><figcaption>开播</figcaption></figure>
@@ -210,15 +199,10 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
             <blockquote><p data-edit-id="hy-4-1">我希望通过 HypeYo 探索一种新的 AI 原生娱乐形态：AI 不只是工具，也可以成为一个持续运转的虚拟世界的组成部分。</p></blockquote>
             <div class="sign-off"><i data-sprite="kai"></i>巩凯旋</div>
             <div class="exit-route">
-              <button class="textBtn" id="toRoof">回到 88F</button>
-              <button class="pixel gold small" data-go="contact">前往故宫角楼</button>
+              <button id="toRoof">回到顶部 ↑</button>
+              <a data-go="contact" href="/contact/">前往故宫角楼 →</a>
             </div>
           </div>
-        </div>
-        <div class="room-travel">
-          <button id="ascend"><i></i>上一层 <small></small></button>
-          <span class="journey-lights" aria-hidden="true"></span>
-          <button id="descend"><small></small> 下一层<i></i></button>
         </div>
       </article>
     </section>
@@ -261,7 +245,7 @@ body{background:#fffdf1;color:#142345;font:17px/1.8 system-ui}
   <canvas id="curtain" aria-hidden="true"></canvas>
 </div>
 <dialog id="liveViewer" aria-labelledby="shotTitle">
-  <div class="bar"><h2 id="shotTitle">HypeYo 直播间</h2><button class="exit" aria-label="关闭大图" data-sprite="close"></button></div>
+  <div class="bar"><h2 id="shotTitle">HypeYo 直播间</h2><button class="exit" aria-label="关闭大图">×</button></div>
   <img alt="" width="850" height="1850">
 </dialog>
 

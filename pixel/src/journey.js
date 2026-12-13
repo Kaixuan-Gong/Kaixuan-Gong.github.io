@@ -17,7 +17,7 @@ function placeCityImage(stop, progress = 0) {
     height = width * 1536 / 1024
     x = clamp(w * (portrait ? .247 : .194) - width * .25, w - width, 0)
     const row = towerRow(progress)
-    const aim = portrait ? h * .171 : h * (.407 + .226 * progress)
+    const aim = portrait ? Math.max(100, h * .169) : h * (.407 + .226 * progress)
     y = clamp(aim - height * row, (portrait ? h * .32 : h) - height, 0)
     // Both the illuminated windows and the pointer live inside the parallax layer.
     const light = $('#facadeLight')
@@ -262,8 +262,6 @@ async function travel(to, { syncHistory = true } = {}) {
   changing = true
   closeMenu()
   if (source === 'work') {
-    cancelAnimationFrame(liftRide)
-    closeStops()
     pauseProjectVideos()
   }
   sfx(to === 'home' ? 'down' : 'up')

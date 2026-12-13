@@ -2,9 +2,7 @@ const projectTrack = $('#projects')
 const projects = $$('.room', projectTrack).map(room => ({
   room, floor: Number(room.dataset.level), title: room.dataset.title
 }))
-const elevator = $('#elevator')
-const floorControls = $('#liftKeys')
-let selected = 0, towerProgress = 0, liftRide = 0
+let towerProgress = 0, towerFrame = 0
 const trailer = $('#trailer')
 const liveViewer = $('#liveViewer')
 const cover = $('#playTrailer')
@@ -65,139 +63,69 @@ function pauseProjectVideos(except = null) {
   for (const video of $$('video')) if (video !== except && !video.paused) video.pause()
 }
 
-function closeStops() {
-  elevator.classList.remove('open')
-  $('#showStops').setAttribute('aria-expanded', 'false')
-}
-
-function buildTower() {
-  projects.forEach(({room,floor,title}, index) => {
-    const button = document.createElement('button')
-    button.innerHTML = '<b>' + floor + 'F</b><span>' + title + '</span>'
-    button.setAttribute('aria-controls',room.id)
-    button.onclick = () => goToFloor(index, elevator.classList.contains('open'))
-    floorControls.append(button)
-    $('.journey-lights').append(document.createElement('i'))
-  })
-  $('#showStops').onclick = () => {
-    const open = elevator.classList.toggle('open')
-    $('#showStops').setAttribute('aria-expanded', String(open))
-    if (open) $('button[aria-pressed=true]', floorControls).focus({preventScroll:true})
-  }
-  elevator.addEventListener('keydown', e => {
-    if (!['ArrowDown','ArrowUp'].includes(e.key)) return
-    e.preventDefault()
-    const i = clamp(selected + (e.key === 'ArrowUp' ? -1 : 1), 0, projects.length - 1)
-    goToFloor(i)
-    const target = $('#showStops').offsetWidth ? $('#showStops') : floorControls.children[i]
-    target.focus({preventScroll:true})
-  })
-  document.addEventListener('pointerdown', e => {
-    if (!elevator.contains(e.target)) closeStops()
-  })
-  elevator.addEventListener('focusout', e => {
-    if (e.relatedTarget && !elevator.contains(e.relatedTarget)) closeStops()
-  })
-  $('#ascend').onclick = () => goToFloor(selected - 1, true)
-  $('#descend').onclick = () => goToFloor(selected + 1, true)
-  $('#toRoof').onclick = () => goToFloor(0, true)
-  projectTrack.addEventListener('scroll', () => {
-    if (!trailer.paused && trailer.getBoundingClientRect().bottom <= projectTrack.getBoundingClientRect().top) {
-      trailer.pause()
-    }
-  }, {passive:true})
-  setupHypeYo()
-  buildExhibits()
-  updateFloor(0)
-}
-
-function updateFloor(index) {
-  const current = projects[index]
-  selected = index
-  $('#roomTitle').textContent = current.floor + 'F · ' + current.title
-  projects.forEach(({room}, i) => {
-    room.hidden = i !== index
-    floorControls.children[i].setAttribute('aria-pressed', String(i === index))
-    $('.journey-lights').children[i].classList.toggle('lit', i === index)
-  })
-  for (const [sel, offset] of [['#ascend',-1],['#descend',1]]) {
-    const other = projects[index + offset]
-    const btn = $(sel)
-    btn.disabled = !other
-    $('small',btn).textContent = other ? other.floor + 'F' : ''
-    btn.title = other ? other.title : offset < 0 ? '已到顶层' : '已到最后一层'
-  }
-  pauseProjectVideos(index === 0 ? trailer : null)
-  projectTrack.scrollTop = 0
-}
-
-// Normalized y coordinates in the original 1024 × 1536 tower illustration.
 function towerRow(progress) { return .176 + .62 * progress }
 
-// Three-column LED glyphs keep the moving counter the same width on every platform.
-const liftGlyphs = ['75557','26227','71747','71717','55711','74717','74757','71111','75757','75717','74644']
-function drawReadout(number) {
-  const glyphs = $('#floorDigits')
-  if ($('#readout').textContent === number && glyphs.firstChild) return
-  $('#readout').textContent = number
-  let pixels = ''
-  for (const [position, digit] of [...number,10].entries()) {
-    Array.from(liftGlyphs[digit]).forEach((row,y) => {
-      for (let x=0; x<3; x++) if (Number(row) & (4>>x)) pixels+='M'+(4*position+x)+' '+y+'h1v1h-1Z'
-    })
-  }
-  glyphs.innerHTML = '<svg viewBox="0 0 11 5" shape-rendering="crispEdges"><path fill="currentColor" d="'+pixels+'"/></svg>'
-}
-
+// Use the actual chapter positions, including any changes in the open demo.
+// The camera interpolates between them while the label follows the reading line.
 function syncTower() {
-  const top = projects[0].floor, base = projects[projects.length-1].floor
-  const number = String(Math.round(top + (base - top) * towerProgress))
-  drawReadout(number)
+  if (view !== 'work') return
+  const height = projectTrack.clientHeight
+  const end = Math.max(0, projectTrack.scrollHeight - height)
+  const top = clamp(projectTrack.scrollTop, 0, end)
+  const stops = projects.map(({room},i) => i ? clamp(room.offsetTop - height * .15,0,end) : 0)
+  let index = 0
+  while (index + 1 < stops.length && top + 1 >= stops[index+1]) index++
+  const span = stops[index+1] - stops[index]
+  const fraction = span > 0 ? clamp((top-stops[index])/span,0,1) : 0
+  const {floor,title} = projects[index]
+  if ($('#floorName').textContent !== title) {
+    $('#readout').textContent = floor + 'F'
+    $('#floorName').textContent = title
+  }
+  towerProgress = reduce.matches ? 0 : (index + fraction) / (projects.length - 1)
   placeCityImage('work', towerProgress)
 }
 
+function queueTowerSync() {
+  if (towerFrame || view !== 'work') return
+  towerFrame = requestAnimationFrame(() => {
+    towerFrame = 0
+    syncTower()
+  })
+}
+
+function buildTower() {
+  setupHypeYo()
+  buildExhibits()
+  $('#toRoof').onclick = () => {
+    projectTrack.focus({preventScroll:true})
+    projectTrack.scrollTo({top:0,behavior:reduce.matches ? 'instant' : 'smooth'})
+  }
+  projectTrack.addEventListener('scroll', queueTowerSync, {passive:true})
+  const layout = new ResizeObserver(queueTowerSync)
+  layout.observe(projectTrack)
+  projects.forEach(({room}) => layout.observe(room))
+  reduce.addEventListener('change',queueTowerSync)
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === trailer && !entry.isIntersecting && !trailer.paused) trailer.pause()
+      if (entry.target.id === 'fanMap') entry.target.classList.toggle('in-view',entry.isIntersecting)
+    }
+  },{root:projectTrack})
+  visibility.observe(trailer)
+  visibility.observe($('#fanMap'))
+  // The card scrolls natively. A wheel over the skyline drives the same page.
+  $('#work').addEventListener('wheel', event => {
+    if (event.ctrlKey || projectTrack.contains(event.target) || changing || liveViewer.open) return
+    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? projectTrack.clientHeight : 1
+    projectTrack.scrollTop += event.deltaY * unit
+  },{passive:true})
+}
+
 function resetTower() {
-  cancelAnimationFrame(liftRide)
-  delete elevator.dataset.direction
-  closeStops()
-  towerProgress = 0
-  updateFloor(0)
   selectFeature(0)
   showPresence(false)
   selectFan(0)
+  projectTrack.scrollTop = 0
   syncTower()
-}
-
-function goToFloor(index, moveFocus = false) {
-  const project = projects[index]
-  if (!project || view !== 'work') return
-  closeStops()
-  if (moveFocus) projectTrack.focus({preventScroll:true})
-  if (index === selected) return
-  sfx('tap')
-  cancelAnimationFrame(liftRide)
-  const from = towerProgress, goal = index / (projects.length - 1)
-  const down = goal > from
-  const duration = 315 + Math.abs(goal - from) * 280
-  updateFloor(index)
-  if (reduce.matches) {
-    towerProgress = goal
-    delete elevator.dataset.direction
-    syncTower()
-    return
-  }
-  elevator.dataset.direction = down ? 'down' : 'up'
-  project.room.animate([
-    {transform: 'translateY(' + (down ? 15 : -15) + 'px)', opacity: .08},
-    {transform: 'translateY(0)', opacity: 1}
-  ], {duration: 285, easing: 'ease-out'})
-  const start = performance.now()
-  function ride(now) {
-    const t = clamp((now - start) / duration, 0, 1)
-    towerProgress = from + (goal - from) * t*t*(3-2*t)
-    syncTower()
-    if (t < 1) liftRide = requestAnimationFrame(ride)
-    else delete elevator.dataset.direction
-  }
-  liftRide = requestAnimationFrame(ride)
 }
