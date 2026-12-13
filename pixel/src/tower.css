@@ -26,7 +26,7 @@
 /* One sheet of tinted glass. Let the real sunset supply the colour. */
 #work {
   --pearl:#ffcee0;--mist:#e2e6f4;--secondary:#ced5e8;--rule:#ffffff30;
-  --inset:clamp(24px,2.8vw,46px);
+  --inset:clamp(24px,2.5vw,44px);
   --ceiling:max(calc(var(--headroom) + 10px),14dvh);
   --edge:max(5.8vw,(100vw - 1780px) * .36);
 }
@@ -66,16 +66,24 @@
 .room figcaption {color:var(--secondary);font-size:14px;text-align:center}
 .chapter-name {font-weight:650;font-size:clamp(24px,4.35cqw,33px);line-height:1.35;letter-spacing:.01em;margin-bottom:.92em}
 
+/* The source wordmark has an opaque black canvas. Isolate the ink
+   with an alpha filter so the original RGB channels stay intact. */
+.logo-filter {position:absolute;pointer-events:none;width:0;height:0}
+.exhibit.show-cue:after {
+  content:"";position:absolute;bottom:16px;left:50%;width:8px;height:8px;
+  border:solid #ffffffa3;border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg);
+  pointer-events:none
+}
 /* Brand, trailer and live product screen. */
 .premiere {
-  display:grid;grid-template-columns:minmax(0,1fr) 32.5%;align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) 31.4%;align-items:center;
   grid-template-areas:"brand phone" "film phone" "ticket phone" "lead lead";
-  gap:clamp(16px,3cqw,26px) 6%
+  gap:clamp(15px,2.6cqw,24px) 6%
 }
 .identity-hype {grid-area:brand;align-self:start}
 #roomTitle {
-  position:relative;overflow:hidden;aspect-ratio:3.25/1;width:min(67%,238px);
-  margin:0 0 9px -1.5%;mix-blend-mode:screen
+  position:relative;overflow:hidden;aspect-ratio:3.25/1;width:min(61%,224px);
+  margin:0 0 9px -1.5%;filter:url(#brand-ink)
 }
 .identity-hype img {display:block;position:absolute;width:134%;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
 .identity-hype strong {display:block;font-size:clamp(17px,3.2cqw,25px);font-weight:550;line-height:1.52;letter-spacing:.035em}
@@ -106,6 +114,9 @@
 #work #tryHype:hover {background:#ffdbea;transform:translateY(-2px)}
 .ticket small {font-size:clamp(12px,2.06cqw,14px);color:var(--secondary);white-space:nowrap}
 .premiere>p {grid-area:lead;margin-top:1.1cqw}
+@container (min-width:541px) {
+  .premiere>p {font-size:clamp(15px,2.32cqw,17px);line-height:1.8;text-wrap:balance}
+}
 #work #trailerError a {color:var(--pearl);text-decoration:underline}
 .handset {
   position:relative;display:block;background:#0a0b10;width:100%;border:4px solid #0a0b10;

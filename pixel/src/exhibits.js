@@ -98,9 +98,15 @@ function buildExhibits() {
       if (trigger.getAttribute('aria-expanded') === 'true') return
       sfx('tap')
       selectFeature(i)
-      const top = trigger.getBoundingClientRect().top - projectTrack.getBoundingClientRect().top
-      if (top < 0 || top > projectTrack.clientHeight * .55) {
-        trigger.scrollIntoView({block:'start',behavior:reduce.matches ? 'instant' : 'smooth'})
+      const panel = projectTrack.getBoundingClientRect()
+      const behavior = reduce.matches ? 'instant' : 'smooth'
+      const demo = $('#featureShow')
+      const bounds = demo.getBoundingClientRect()
+      if (getComputedStyle($('.shots',copy)).position === 'absolute' && bounds.height <= panel.height) {
+        if (bounds.top < panel.top || bounds.bottom > panel.bottom) demo.scrollIntoView({block:'center',behavior})
+      } else {
+        const top = trigger.getBoundingClientRect().top - panel.top
+        if (top < 0 || top > panel.height * .3) trigger.scrollIntoView({block:'start',behavior})
       }
     }
     const shots = $$('.handset',feature)
